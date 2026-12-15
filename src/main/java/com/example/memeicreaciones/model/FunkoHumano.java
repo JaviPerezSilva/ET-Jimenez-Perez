@@ -3,7 +3,7 @@ package com.example.memeicreaciones.model;
 import java.time.LocalDate;
 import java.util.Date;
 
-public class FunkoHumano extends FunkoPedido{
+public class FunkoHumano extends FunkoPedido implements ConCaja{
     private static final int PRECIO_BASE = 35000;
     private static final int PRECIO_CAJA = 10000;
 
@@ -12,8 +12,8 @@ public class FunkoHumano extends FunkoPedido{
     private boolean conAccesorio;
     private boolean conCaja;
 
-    public FunkoHumano(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado, String genero, int edad, boolean conCaja, boolean conAccesorio) {
-        super(fechaReserva, cantFiguras, codigo, estado);
+    public FunkoHumano(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado, Cliente cliente, String genero, int edad, boolean conCaja, boolean conAccesorio) {
+        super(fechaReserva, cantFiguras, codigo, estado, cliente);
         this.genero = genero;
         this.edad = edad;
         this.conCaja = conCaja;
@@ -50,6 +50,15 @@ public class FunkoHumano extends FunkoPedido{
 
     public void setConCaja(boolean conCaja) {
         this.conCaja = conCaja;
+    }
+    @Override
+    public boolean esConCaja(){
+        return this.conCaja;
+    }
+
+    @Override
+    public void registrarConCaja(){
+        this.conCaja = true;
     }
     @Override
     public int calcularPrecioFinal() {

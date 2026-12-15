@@ -1,6 +1,8 @@
 package com.example.memeicreaciones.model;
 
-public class FunkoMascota extends FunkoPedido{
+import java.time.LocalDate;
+
+public class FunkoMascota extends FunkoPedido implements ConCaja{
     private static final int PRECIO_BASE = 35000;
     private static final int PRECIO_CAJA = 10000;
 
@@ -8,7 +10,8 @@ public class FunkoMascota extends FunkoPedido{
     private String razaMascota;
     private boolean conCaja;
 
-    public FunkoMascota(String tipoMascota, String razaMascota, boolean conCaja) {
+    public FunkoMascota(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado, Cliente cliente, String tipoMascota, String razaMascota, boolean conCaja) {
+        super(fechaReserva, cantFiguras, codigo, estado, cliente);
         this.tipoMascota = tipoMascota;
         this.razaMascota = razaMascota;
         this.conCaja = conCaja;
@@ -36,6 +39,14 @@ public class FunkoMascota extends FunkoPedido{
 
     public void setConCaja(boolean conCaja) {
         this.conCaja = conCaja;
+    }
+    @Override
+    public boolean esConCaja(){
+        return this.conCaja;
+    }
+    @Override
+    public void registrarConCaja(){
+        this.conCaja = true;
     }
     @Override
     public int calcularPrecioFinal() {

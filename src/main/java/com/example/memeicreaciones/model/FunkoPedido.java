@@ -8,15 +8,17 @@ public abstract class FunkoPedido {
     private int cantFiguras;
     private String codigo;
     private boolean estado;
+    private Cliente cliente;
 
     public FunkoPedido() {
     }
 
-    public FunkoPedido(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado) {
+    public FunkoPedido(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado,  Cliente cliente) {
         this.fechaReserva = fechaReserva;
         this.cantFiguras = cantFiguras;
         this.codigo = codigo;
         this.estado = estado;
+        this.cliente = cliente;
     }
 
     public LocalDate getFechaReserva() {
@@ -50,6 +52,15 @@ public abstract class FunkoPedido {
     public void setEstado(boolean estado) {
         this.estado = estado;
     }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
     @Override
     public String toString() {return "Codigo: " + this.codigo;}
     public int getPrecioFinal() {
