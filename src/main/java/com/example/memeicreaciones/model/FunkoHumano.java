@@ -52,20 +52,14 @@ public class FunkoHumano extends FunkoPedido implements ConCaja{
         this.conCaja = conCaja;
     }
     @Override
-    public boolean esConCaja(){
-        return this.conCaja;
+    public int calcularAjusteCaja() {
+        return conCaja ? PRECIO_CAJA : 0;
     }
 
     @Override
-    public void registrarConCaja(){
-        this.conCaja = true;
-    }
-    @Override
     public int calcularPrecioFinal() {
         int precio = PRECIO_BASE;
-        if (conCaja) {
-            precio += PRECIO_CAJA;
-        }
+        precio += calcularAjusteCaja();
         return precio;
     }
 }

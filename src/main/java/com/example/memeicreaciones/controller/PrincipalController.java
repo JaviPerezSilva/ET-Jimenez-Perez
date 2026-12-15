@@ -1,6 +1,6 @@
 package com.example.memeicreaciones.controller;
 
-import com.example.memeicreaciones.model.FunkoPedido;
+import com.example.memeicreaciones.model.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
