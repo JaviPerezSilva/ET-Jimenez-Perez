@@ -10,7 +10,7 @@ public class FunkoMascota extends FunkoPedido implements ConCaja{
     private String razaMascota;
     private boolean conCaja;
 
-    public FunkoMascota(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado, Cliente cliente, String tipoMascota, String razaMascota, boolean conCaja) {
+    public FunkoMascota(LocalDate fechaReserva, int cantFiguras, String codigo, String estado, Cliente cliente, String tipoMascota, String razaMascota, boolean conCaja) {
         super(fechaReserva, cantFiguras, codigo, estado, cliente);
         this.tipoMascota = tipoMascota;
         this.razaMascota = razaMascota;

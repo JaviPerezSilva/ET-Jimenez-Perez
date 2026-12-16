@@ -2,16 +2,16 @@ package com.example.memeicreaciones.model;
 
 public class Cliente {
     private String rutCliente;
-    private String nombreCliente;
-    private String telefonoCliente;
+    private String nombre;
+    private String telefono;
 
     public Cliente() {
     }
 
-    public Cliente(String rutCliente, String nombreCliente, String telefonoCliente) {
+    public Cliente(String rutCliente, String nombre, String telefono) {
         this.rutCliente = rutCliente;
-        this.nombreCliente = nombreCliente;
-        this.telefonoCliente = telefonoCliente;
+        this.nombre = nombre;
+        this.telefono = telefono;
     }
 
     public String getRutCliente() {
@@ -23,18 +23,18 @@ public class Cliente {
     }
 
     public String getNombreCliente() {
-        return nombreCliente;
+        return nombre;
     }
 
-    public void setNombreCliente(String nombreCliente) {
-        this.nombreCliente = nombreCliente;
+    public void setNombreCliente(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getTelefonoCliente() {
-        return telefonoCliente;
+        return telefono;
     }
 
-    public void setTelefonoCliente(String telefonoCliente) {
-        this.telefonoCliente = telefonoCliente;
+    public void setTelefonoCliente(String telefono) {
+        this.telefono = telefono;
     }
 }

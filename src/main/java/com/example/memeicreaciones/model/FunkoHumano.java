@@ -12,7 +12,7 @@ public class FunkoHumano extends FunkoPedido implements ConCaja{
     private boolean conAccesorio;
     private boolean conCaja;
 
-    public FunkoHumano(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado, Cliente cliente, String genero, int edad, boolean conCaja, boolean conAccesorio) {
+    public FunkoHumano(LocalDate fechaReserva, int cantFiguras, String codigo, String estado, Cliente cliente, String genero, int edad, boolean conCaja, boolean conAccesorio) {
         super(fechaReserva, cantFiguras, codigo, estado, cliente);
         this.genero = genero;
         this.edad = edad;

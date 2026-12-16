@@ -1,8 +1,16 @@
 package com.example.memeicreaciones.controller;
 
+import com.example.memeicreaciones.dao.FunkoPedidoDAO;
+import com.example.memeicreaciones.dao.PersistenciaException;
 import com.example.memeicreaciones.model.*;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+import java.time.LocalDate;
 
 public class PrincipalController {
     @FXML
@@ -17,17 +25,75 @@ public class PrincipalController {
     @FXML private CheckBox chkConCaja;
     @FXML private ComboBox cmbTipoMascota;
     @FXML private TextField txtRazaMascota;
-    @FXML private CheckBox chkConCaja2;
     @FXML private TextField txtRutCliente;
-    @FXML private TextField txtNombreCliente;
-    @FXML private TextField txtTelefonoCliente;
+    @FXML private TextField txtNombre;
+    @FXML private TextField txtTelefono;
     @FXML private Label lblMensaje;
 
 
     @FXML private TableView<FunkoPedido> tblFunkoPedido;
-   //* @FXML private TableColumn<FunkoPedido, Integer> colCodigo;
-   //* @FXML private TableColumn<FunkoPedido, String> colNombre;
-   //* @FXML private TableColumn<FunkoPedido, Integer> colPrecio;
-   //* @FXML private TableColumn<FunkoPedido, Integer> colStock;
-   //* @FXML private TableColumn<FunkoPedido, Integer> colPrecioFinal;
+    @FXML private TableColumn<FunkoPedido, String> colTipoPedido;
+    @FXML private TableColumn<FunkoPedido, String> colCodigo;
+    @FXML private TableColumn<FunkoPedido, LocalDate> colFechaReserva;
+    @FXML private TableColumn<FunkoPedido, Integer> colCantFiguras;
+    @FXML private TableColumn<FunkoPedido, String> colEstado;
+    @FXML private TableColumn<FunkoPedido, Integer> colPrecioFinal;
+
+    private final FunkoPedidoDAO dao = new FunkoPedidoDAO();
+    private final ObservableList<FunkoPedido> listaFunkoPedidos = FXCollections.observableArrayList();
+
+    @FXML
+    private void initialize() {
+        cmbTipoPedido.getItems().addAll("Funko Humano", "Funko Mascota");
+        txtGenero.setDisable(true);
+        txtEdad.setDisable(true);
+        chkConAccesorio.setDisable(true);
+        cmbTipoMascota.setDisable(true);
+        txtRazaMascota.setDisable(true);
+        cmbTipoPedido.setOnAction((e) -> {
+            String tipo = (String) cmbTipoPedido.getValue();
+            txtGenero.setDisable(!"Funko Humano".equals(tipo));
+            txtEdad.setDisable(!"Funko Humano".equals(tipo));
+            chkConAccesorio.setDisable(!"Funko Humano".equals(tipo));
+            cmbTipoMascota.setDisable(!"Funko Mascota".equals(tipo));
+            cmbTipoMascota.getItems().addAll("Gato", "Perro");
+            txtRazaMascota.setDisable(!"Funko Mascota".equals(tipo));
+        });
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colFechaReserva.setCellValueFactory(new PropertyValueFactory<>("fechaReserva"));
+        colCantFiguras.setCellValueFactory(new PropertyValueFactory<>("cantFiguras"));
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+        colPrecioFinal.setCellValueFactory(new PropertyValueFactory<>("PrecioFinal"));
+        colTipoPedido.setCellValueFactory(cellData -> {
+            FunkoPedido prod = cellData.getValue();
+            String tipoPedido="";
+            if (prod instanceof FunkoHumano) {
+                tipoPedido = "Funko Humano";
+            } else if (prod instanceof FunkoMascota) {
+                tipoPedido = "Funko Mascota";
+            }
+            return new SimpleStringProperty(tipoPedido);
+        });
+        tblFunkoPedido.setItems(getFunkoPedido());
+        cargarFunkoPedidos();
+        }
+        private ObservableList<FunkoPedido> getFunkoPedido() {
+        return listaFunkoPedidos;
+    }
+        public void cargarFunkoPedidos()  {
+            try {
+            listaFunkoPedidos.setAll(dao.listarTodos());
+            lblMensaje.setText("Productos cargados: " + getFunkoPedido().size());
+        } catch (PersistenciaException e) {
+            mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
+        }
+    }
+    private void mostrarError(String mensaje, PersistenciaException e) {
+        e.printStackTrace(); // <-- agrega esta línea
+        lblMensaje.getStyleClass().remove("label-success");
+        if (!lblMensaje.getStyleClass().contains("label-error")) {
+            lblMensaje.getStyleClass().add("label-error");
+        }
+        lblMensaje.setText(mensaje);
+    }
 }

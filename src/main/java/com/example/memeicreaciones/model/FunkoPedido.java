@@ -7,13 +7,13 @@ public abstract class FunkoPedido {
     private LocalDate fechaReserva;
     private int cantFiguras;
     private String codigo;
-    private boolean estado;
+    private String estado;
     private Cliente cliente;
 
     public FunkoPedido() {
     }
 
-    public FunkoPedido(LocalDate fechaReserva, int cantFiguras, String codigo, boolean estado,  Cliente cliente) {
+    public FunkoPedido(LocalDate fechaReserva, int cantFiguras, String codigo, String estado,  Cliente cliente) {
         this.fechaReserva = fechaReserva;
         this.cantFiguras = cantFiguras;
         this.codigo = codigo;
@@ -45,11 +45,11 @@ public abstract class FunkoPedido {
         this.codigo = codigo;
     }
 
-    public boolean isEstado() {
+    public String isEstado() {
         return estado;
     }
 
-    public void setEstado(boolean estado) {
+    public void setEstado(String estado) {
         this.estado = estado;
     }
 

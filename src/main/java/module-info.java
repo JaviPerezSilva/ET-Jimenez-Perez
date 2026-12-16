@@ -4,7 +4,11 @@ module com.example.memeicreaciones {
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
+    requires java.sql;
 
     opens com.example.memeicreaciones to javafx.fxml;
+    opens com.example.memeicreaciones.controller to javafx.fxml;
+    opens com.example.memeicreaciones.model to javafx.base;
+
     exports com.example.memeicreaciones;
 }
