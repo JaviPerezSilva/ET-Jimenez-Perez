@@ -5,7 +5,9 @@ import com.example.memeicreaciones.model.Cliente;
 import com.example.memeicreaciones.model.FunkoHumano;
 import com.example.memeicreaciones.model.FunkoMascota;
 import com.example.memeicreaciones.model.FunkoPedido;
+import com.example.memeicreaciones.model.FunkoHumano;
 
+import java.sql.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -58,5 +60,57 @@ public class FunkoPedidoDAO {
             throw new PersistenciaException("Error al listar los productos desde la base de datos", e);
         }
         return listaFunkoPedidos;
+    }
+    public void insertar(FunkoPedido funkoPedido) throws PersistenciaException {
+        if (funkoPedido instanceof FunkoHumano huma) {
+            String sql = "INSERT INTO pedidoporcelana (codigo,fechaReserva,cantFiguras,estado,rutCliente,id_tipo,genero,edad,conAccesorio,tipoMascota,razaMascota,conCaja) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?)";
+            try (Connection con = DatabaseConnection.getConnection();
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, huma.getCodigo());
+                ps.setDate(2, Date.valueOf(huma.getFechaReserva()));
+                ps.setInt(3, huma.getCantFiguras());
+                ps.setString(4, huma.isEstado());
+                ps.setString(5, huma.getCliente().getRutCliente());
+                ps.setInt(6, 1);
+                ps.setString(7, huma.getGenero());
+                ps.setInt(8, huma.getEdad());
+                ps.setBoolean(9, huma.isConAccesorio());
+                ps.setBoolean(10, huma.isConCaja());
+                ps.executeUpdate();
+
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se pudo insertar el pedido Funko Humano.");
+                }
+            } catch (SQLException e) {
+                throw new PersistenciaException("Error al insertar pedido Funko Humano", e);
+            }
+
+        } else if (funkoPedido instanceof FunkoMascota masc) {
+            String sql = "INSERT INTO pedidoporcelana (codigo,fechaReserva,cantFiguras,estado,rutCliente,id_tipo,genero,edad,conAccesorio,tipoMascota,razaMascota,conCaja) VALUES(?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?, ?)";
+            try (Connection con = DatabaseConnection.getConnection();
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, masc.getCodigo());
+                ps.setDate(2, Date.valueOf(masc.getFechaReserva()));
+                ps.setInt(3, masc.getCantFiguras());
+                ps.setString(4, masc.isEstado());
+                ps.setString(5, masc.getCliente().getRutCliente());
+                ps.setInt(6, 2);
+                ps.setString(7, masc.getTipoMascota());
+                ps.setString(8, masc.getRazaMascota());
+                ps.setBoolean(10, masc.isConCaja());
+                ps.executeUpdate();
+
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se pudo insertar el pedido Funko Mascota.");
+                }
+
+            } catch (SQLException e) {
+                throw new PersistenciaException("Error al insertar pedido Funko Mascota", e);
+            }
+        }else{
+            throw new PersistenciaException("Tipo de pedido no soportado.");
+
+        }
+
     }
 }
