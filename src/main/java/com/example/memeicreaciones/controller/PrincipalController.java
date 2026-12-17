@@ -121,34 +121,86 @@ public class PrincipalController {
     private void guardarFunkoPedido() {
         try {
             LocalDate fechaReserva = dpFechaReserva.getValue();
-            int cantFiguras = Integer.parseInt(txtCantFiguras.getText());
+            String tipoPedido  = cmbTipoPedido.getValue();
             String codigo = txtCodigo.getText();
+            String cantTxt = txtCantFiguras.getText();
             String estado = (String) cmbEstado.getValue();
+            if(estado == null || estado.isBlank()){
+                estado ="Agendado";
+            }
             boolean conCaja = chkConCaja.isSelected();
-            Cliente cliente = new Cliente(
-                    txtRutCliente.getText(),
-                    txtNombre.getText(),
-                    txtTelefono.getText());
-            if (cliente.getRutCliente().isBlank()
-                    || cliente.getNombre().isBlank()
-                    || cliente.getTelefono().isBlank()) {
-                lblMensaje.setText("Debes ingresar rut, nombre y teléfono del cliente.");
+
+            String rut = txtRutCliente.getText();
+            String nombre = txtNombre.getText();
+            String telefono = txtTelefono.getText();
+
+            if(fechaReserva == null){
+                lblMensaje.setText("Se debe seleccionar fecha de reserva");
                 return;
             }
-            if (cmbTipoPedido.getValue().equals("Funko Humano")) {
-                String genero = (String) cmbGenero.getValue();
-                int edad = Integer.parseInt(txtEdad.getText());
+            if(tipoPedido == null || tipoPedido.isBlank()){
+                lblMensaje.setText("se debe seleccionar tipo de pedido");
+                return;
+            }
+            if (codigo.isEmpty()) {
+                lblMensaje.setText("Se debe ingresar el codigo del pedido");
+                return;
+            }
+            if(cantTxt.isEmpty()){
+                lblMensaje.setText("Se debe ingresar la  cantidad de figuras");
+                return;
+            }
+            if(rut.isEmpty()){
+                lblMensaje.setText("Se debe ingresar Ingrese rut de cliente");
+                return;
+            }
+            if(nombre.isEmpty()){
+                lblMensaje.setText("Se debe ingresar Ingrese nombre de cliente");
+                return;
+            }
+            if(telefono.isEmpty()){
+                lblMensaje.setText("Se debe ingresar el telefono de cliente");
+                return;
+            }
+            int cantFiguras =Integer.parseInt(cantTxt);
+            Cliente cliente = new Cliente(rut,nombre,telefono);
+            if(tipoPedido.equals("Funko Humano")) {
+                String genero = cmbGenero.getValue();
+                String edadTxt = txtEdad.getText();
+
+                if (genero == null || genero.isBlank()) {
+                    lblMensaje.setText("Se debe seleccionar el genero");
+                    return;
+                }
+                if (edadTxt.isEmpty()) {
+                    lblMensaje.setText("Se debe ingresar la edad");
+                    return;
+                }
+                int edad = Integer.parseInt(edadTxt);
                 boolean conAccesorio = chkConAccesorio.isSelected();
                 FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
                 repo.insertar(h);
-            } else {
+
+            }else{
                 String tipoMascota = (String) cmbTipoMascota.getValue();
                 String razaMascota = txtRazaMascota.getText();
+
+                if (tipoMascota == null || tipoMascota.isBlank()){
+                    lblMensaje.setText("Se debe selecionar el tipo de mascota");
+                    return;
+                }
+                if (razaMascota.isEmpty()) {
+                    lblMensaje.setText("Se debe ingresar la raza de la mascota");
+                    return;
+                }
                 FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado, cliente, tipoMascota, razaMascota, conCaja);
                 repo.insertar(m);
             }
+
             cargarFunkoPedidos();
-        } catch (PersistenciaException e) {
+        } catch(NumberFormatException e){
+            lblMensaje.setText("La cantidad de figuras y la edad deben ser numeros");
+        }catch (PersistenciaException e) {
             mostrarError("No fue posible guardar el pedido.", e);
         }
     }
