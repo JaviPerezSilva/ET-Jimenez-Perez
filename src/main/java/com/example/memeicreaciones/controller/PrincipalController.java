@@ -153,7 +153,7 @@ public class PrincipalController {
     }
 
     @FXML
-    private void eliminarProducto() {
+    private void eliminarFunkoPedido() {
         FunkoPedido seleccionado = tblFunkoPedido.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
@@ -226,35 +226,39 @@ public class PrincipalController {
     }
     @FXML
     private void actualizarFunkoPedido(){
-        LocalDate fechaReserva = dpFechaReserva.getValue();
-        int cantFiguras = Integer.parseInt(txtCantFiguras.getText());
-        String codigo = txtCodigo.getText();
-        String estado = (String) cmbEstado.getValue();
-        boolean conCaja = chkConCaja.isSelected();
-        Cliente cliente = new Cliente(
+        try{
+            LocalDate fechaReserva = dpFechaReserva.getValue();
+            int cantFiguras = Integer.parseInt(txtCantFiguras.getText());
+            String codigo = txtCodigo.getText();
+            String estado = (String) cmbEstado.getValue();
+            boolean conCaja = chkConCaja.isSelected();
+            Cliente cliente = new Cliente(
                 txtRutCliente.getText(),
                 txtNombre.getText(),
                 txtTelefono.getText());
 
-        if (cmbTipoPedido.getValue().equals("Funko Humano")) {
-            cmbTipoPedido.setValue("Funko Humano");
-            String genero = (String) cmbGenero.getValue();
-            int edad = Integer.parseInt(txtEdad.getText());
-            boolean conAccesorio = chkConAccesorio.isSelected();
-
-            FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado,
+            if (cmbTipoPedido.getValue().equals("Funko Humano")) {
+                cmbTipoPedido.setValue("Funko Humano");
+                String genero = (String) cmbGenero.getValue();
+                int edad = Integer.parseInt(txtEdad.getText());
+                boolean conAccesorio = chkConAccesorio.isSelected();
+                FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado,
                     cliente, genero, edad, conCaja, conAccesorio);
-            dao.actualizar(h);
-        } else {
-            String tipoMascota = (String) cmbTipoMascota.getValue();
-            String razaMascota = txtRazaMascota.getText();
-
-            FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado,
+                dao.actualizar(h);
+            } else {
+                String tipoMascota = (String) cmbTipoMascota.getValue();
+                String razaMascota = txtRazaMascota.getText();
+                FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado,
                     cliente, tipoMascota, razaMascota, conCaja);
-            dao.actualizar(m);
+                dao.actualizar(m);
         }
         limpiar();
         cargarFunkoPedidos();
+        } catch (PersistenciaException e) {
+            mostrarError("No fue posible actualizar el pedido.", e);
+        } catch (NumberFormatException ex) {
+            lblMensaje.setText("Cantidad de figuras y edad deben ser números.");
+        }
     }
 
     private void mostrarError(String mensaje, PersistenciaException e) {

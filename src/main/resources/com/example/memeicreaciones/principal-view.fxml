@@ -130,6 +130,11 @@
                </padding>
                <children>
                   <Button onAction="#guardarFunkoPedido" style="-fx-background-color: #BFEBD7; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Ingresar" />
+                  <Button onAction="#actualizarFunkoPedido" style="-fx-background-color: #BFEBD7; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Actualizar">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                  </Button>
                </children>
             </HBox>
             <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="30.0" style="-fx-background-color: white; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-padding: 5 8 5 8; -fx-font-size: 9px;" text="Mensaje:" wrapText="true" />
@@ -158,7 +163,7 @@
             </TableView>
             <HBox alignment="CENTER">
                <children>
-                  <Button style="-fx-background-color: #FFCFDC; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Eliminar" />
+                  <Button onAction="#eliminarFunkoPedido" style="-fx-background-color: #FFCFDC; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Eliminar" />
                </children>
             </HBox>
             <VBox style="-fx-border-color: #4B3F72; -fx-border-width: 2;">
