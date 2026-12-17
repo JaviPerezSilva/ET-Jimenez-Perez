@@ -101,6 +101,12 @@ public class PrincipalController {
                 txtRutCliente.getText(),
                 txtNombre.getText(),
                 txtTelefono.getText());
+        if (cliente.getRutCliente().isBlank()
+                || cliente.getNombreCliente().isBlank()
+                || cliente.getTelefonoCliente().isBlank()) {
+            lblMensaje.setText("Debes ingresar rut, nombre y teléfono del cliente.");
+            return;
+        }
         System.out.println("RUT enviado: [" + cliente.getRutCliente() + "]");
         if (cmbTipoPedido.getValue().equals("Funko Humano")){
             String genero = txtGenero.getText();

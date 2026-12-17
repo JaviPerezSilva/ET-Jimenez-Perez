@@ -63,9 +63,18 @@ public class FunkoPedidoDAO {
     }
     public void insertar(FunkoPedido funkoPedido) throws PersistenciaException {
         if (funkoPedido instanceof FunkoHumano huma) {
+            String sqlCliente = "INSERT INTO cliente (rut, nombre, telefono) VALUES (?, ?, ?) "
+                    + "ON DUPLICATE KEY UPDATE nombre = VALUES(nombre), telefono = VALUES(telefono)";
             String sql = "INSERT INTO pedidoporcelana (codigo,fechaReserva,cantFiguras,estado,rutCliente,id_tipo,genero,edad,conAccesorio,tipoMascota,razaMascota,conCaja) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?)";
             try (Connection con = DatabaseConnection.getConnection();
+                 PreparedStatement psCliente = con.prepareStatement(sqlCliente);
                  PreparedStatement ps = con.prepareStatement(sql)) {
+
+                psCliente.setString(1, huma.getCliente().getRutCliente());
+                psCliente.setString(2, huma.getCliente().getNombreCliente());
+                psCliente.setString(3, huma.getCliente().getTelefonoCliente());
+                psCliente.executeUpdate();
+
                 ps.setString(1, huma.getCodigo());
                 ps.setDate(2, Date.valueOf(huma.getFechaReserva()));
                 ps.setInt(3, huma.getCantFiguras());
@@ -76,7 +85,6 @@ public class FunkoPedidoDAO {
                 ps.setInt(8, huma.getEdad());
                 ps.setBoolean(9, huma.isConAccesorio());
                 ps.setBoolean(10, huma.isConCaja());
-                ps.executeUpdate();
 
                 if (ps.executeUpdate() == 0) {
                     throw new PersistenciaException("No se pudo insertar el pedido Funko Humano.");
@@ -86,9 +94,18 @@ public class FunkoPedidoDAO {
             }
 
         } else if (funkoPedido instanceof FunkoMascota masc) {
+            String sqlCliente = "INSERT INTO cliente (rut, nombre, telefono) VALUES (?, ?, ?) "
+                    + "ON DUPLICATE KEY UPDATE nombre = VALUES(nombre), telefono = VALUES(telefono)";
             String sql = "INSERT INTO pedidoporcelana (codigo,fechaReserva,cantFiguras,estado,rutCliente,id_tipo,genero,edad,conAccesorio,tipoMascota,razaMascota,conCaja) VALUES(?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?, ?)";
             try (Connection con = DatabaseConnection.getConnection();
+                 PreparedStatement psCliente = con.prepareStatement(sqlCliente);
                  PreparedStatement ps = con.prepareStatement(sql)) {
+
+                psCliente.setString(1, masc.getCliente().getRutCliente());
+                psCliente.setString(2, masc.getCliente().getNombreCliente());
+                psCliente.setString(3, masc.getCliente().getTelefonoCliente());
+                psCliente.executeUpdate();
+
                 ps.setString(1, masc.getCodigo());
                 ps.setDate(2, Date.valueOf(masc.getFechaReserva()));
                 ps.setInt(3, masc.getCantFiguras());
@@ -102,14 +119,22 @@ public class FunkoPedidoDAO {
                 if (ps.executeUpdate() == 0) {
                     throw new PersistenciaException("No se pudo insertar el pedido Funko Mascota.");
                 }
-
             } catch (SQLException e) {
                 throw new PersistenciaException("Error al insertar pedido Funko Mascota", e);
             }
-        }else{
+
+        } else {
             throw new PersistenciaException("Tipo de pedido no soportado.");
-
         }
-
     }
-}
+    public void eliminar(String codigo) throws PersistenciaException{
+        String sql = "DELETE FROM pedidoporcelana where CODIGO = ?";
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1,codigo);
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se encontro pedido con codigo" + codigo + "para eliminar");
+            }
+
+        }catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar el pedido");}}}
