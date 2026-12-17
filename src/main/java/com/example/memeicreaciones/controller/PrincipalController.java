@@ -10,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class PrincipalController {
@@ -87,6 +88,37 @@ public class PrincipalController {
         } catch (PersistenciaException e) {
             mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
         }
+    }
+    @FXML
+    private void guardarFunkoPedido() {
+        try{
+        LocalDate fechaReserva = dpFechaReserva.getValue();
+        int cantFiguras = Integer.parseInt(txtCantFiguras.getText());
+        String codigo = txtCodigo.getText();
+        String estado = txtEstado.getText();
+        boolean conCaja = chkConCaja.isSelected();
+        Cliente cliente = new Cliente(
+                txtRutCliente.getText(),
+                txtNombre.getText(),
+                txtTelefono.getText());
+        System.out.println("RUT enviado: [" + cliente.getRutCliente() + "]");
+        if (cmbTipoPedido.getValue().equals("Funko Humano")){
+            String genero = txtGenero.getText();
+            int edad = Integer.parseInt(txtEdad.getText());
+            boolean conAccesorio = chkConAccesorio.isSelected();
+            FunkoHumano e= new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
+            dao.insertar(e);
+        }
+        else {
+            String tipoMascota = (String) cmbTipoMascota.getValue();
+            String razaMascota = txtRazaMascota.getText();
+            FunkoMascota v = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado, cliente, tipoMascota, razaMascota, conCaja);
+            dao.insertar(v);
+        }
+        cargarFunkoPedidos();
+        } catch (PersistenciaException e) {
+        mostrarError("No fue posible guardar el pedido.", e);
+    }
     }
     private void mostrarError(String mensaje, PersistenciaException e) {
         e.printStackTrace(); // <-- agrega esta línea

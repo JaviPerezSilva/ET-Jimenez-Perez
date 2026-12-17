@@ -63,6 +63,8 @@
       <Label text="Estado" GridPane.rowIndex="4" />
       <TextField fx:id="txtEstado" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                         <DatePicker fx:id="dpFechaReserva" maxHeight="1.7976931348623157E308" maxWidth="Infinity" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-body-color: #BFE0FF; -fx-box-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-mark-color: #4B3F72; -fx-control-inner-background: white;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Con Caja" GridPane.rowIndex="5" />
+                        <CheckBox fx:id="chkConCaja" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-mark-color: #4B3F72; -fx-box-border: #4B3F72; -fx-outer-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-body-color: white;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
    </children>
                      <rowConstraints>
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
@@ -70,6 +72,7 @@
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
+                        <RowConstraints minHeight="20.0" prefHeight="30.0" vgrow="ALWAYS" />
 </rowConstraints>
 </GridPane>
    </children>
@@ -88,13 +91,10 @@
       <Label text="Edad" GridPane.rowIndex="1" />
       <TextField fx:id="txtEdad" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Con Accesorio" GridPane.rowIndex="2" />
-                        <Label text="Con Caja" GridPane.rowIndex="3" />
                         <CheckBox fx:id="chkConAccesorio" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-mark-color: #4B3F72; -fx-box-border: #4B3F72; -fx-outer-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-body-color: white;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <CheckBox fx:id="chkConCaja" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-mark-color: #4B3F72; -fx-box-border: #4B3F72; -fx-outer-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-body-color: white;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                         <TextField fx:id="txtGenero" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" />
    </children>
                      <rowConstraints>
-   <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
@@ -113,14 +113,11 @@
    </columnConstraints>
    <children>
             <Label text="Raza Mascota" GridPane.rowIndex="1" />
-      <Label text="Con Caja" GridPane.rowIndex="2" />
-      <CheckBox fx:id="chkConCaja2" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-mark-color: #4B3F72; -fx-box-border: #4B3F72; -fx-outer-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-body-color: white;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                         <Label text="Tipo Mascota" />
                         <ComboBox fx:id="cmbTipoMascota" maxHeight="1.7976931348623157E308" maxWidth="Infinity" minHeight="20.0" promptText="Elegir..." style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-body-color: #BFE0FF; -fx-box-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-mark-color: #4B3F72;" GridPane.columnIndex="1" />
                         <TextField fx:id="txtRazaMascota" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
    </children>
                      <rowConstraints>
-   <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
 </rowConstraints>
@@ -132,7 +129,7 @@
                   <Insets top="2.0" />
                </padding>
                <children>
-                  <Button style="-fx-background-color: #BFEBD7; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Ingresar" />
+                  <Button onAction="#guardarFunkoPedido" style="-fx-background-color: #BFEBD7; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Ingresar" />
                </children>
             </HBox>
             <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="30.0" style="-fx-background-color: white; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-padding: 5 8 5 8; -fx-font-size: 9px;" text="Mensaje:" wrapText="true" />

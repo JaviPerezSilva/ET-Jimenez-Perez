@@ -97,8 +97,7 @@ public class FunkoPedidoDAO {
                 ps.setInt(6, 2);
                 ps.setString(7, masc.getTipoMascota());
                 ps.setString(8, masc.getRazaMascota());
-                ps.setBoolean(10, masc.isConCaja());
-                ps.executeUpdate();
+                ps.setBoolean(9, masc.isConCaja());
 
                 if (ps.executeUpdate() == 0) {
                     throw new PersistenciaException("No se pudo insertar el pedido Funko Mascota.");
