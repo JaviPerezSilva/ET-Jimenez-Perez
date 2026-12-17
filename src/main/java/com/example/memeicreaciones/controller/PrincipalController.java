@@ -32,7 +32,7 @@ public class PrincipalController {
     @FXML
     private CheckBox chkConCaja;
     @FXML
-    private ComboBox cmbTipoMascota;
+    private ComboBox<String> cmbTipoMascota;
     @FXML
     private TextField txtRazaMascota;
     @FXML
@@ -167,7 +167,7 @@ public class PrincipalController {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar eliminación");
         confirmacion.setHeaderText("¿Eliminar a " + seleccionado.getCodigo() + "?");
-        confirmacion.setContentText("Esta acción quitará el registro de la lista actual.");
+        confirmacion.setContentText("Esta acción quitará el registro de la base de datos.");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             try {
                 repo.eliminar(seleccionado.getCodigo());
@@ -258,7 +258,7 @@ public class PrincipalController {
     }
 
     private void mostrarError(String mensaje, PersistenciaException e) {
-        e.printStackTrace(); // <-- agrega esta línea
+        e.printStackTrace();
         lblMensaje.getStyleClass().remove("label-success");
         if (!lblMensaje.getStyleClass().contains("label-error")) {
             lblMensaje.getStyleClass().add("label-error");

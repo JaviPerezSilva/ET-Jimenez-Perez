@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.Date;
 
 public abstract class FunkoPedido {
+    protected static final int PRECIO_BASE = 35000;
     private LocalDate fechaReserva;
     private int cantFiguras;
     private String codigo;

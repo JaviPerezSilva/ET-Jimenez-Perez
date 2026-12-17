@@ -3,8 +3,7 @@ package com.example.memeicreaciones.model;
 import java.time.LocalDate;
 
 public class FunkoMascota extends FunkoPedido implements ConCaja{
-    private static final int PRECIO_BASE = 35000;
-    private static final int PRECIO_CAJA = 10000;
+    private static final int RECARGO_PERRO = 3000;
 
     private String tipoMascota;
     private String razaMascota;
@@ -48,7 +47,7 @@ public class FunkoMascota extends FunkoPedido implements ConCaja{
     public int calcularPrecioFinal() {
         int precio = PRECIO_BASE;
         precio += calcularAjusteCaja();
-        if ("Perro".equals(tipoMascota)) precio += 3000;
+        if ("Perro".equals(tipoMascota)) precio += RECARGO_PERRO;
         return precio;
     }
 }
