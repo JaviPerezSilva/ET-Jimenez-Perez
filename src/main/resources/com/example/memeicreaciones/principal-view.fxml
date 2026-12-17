@@ -61,10 +61,10 @@
       <Label text="Cant Figuras" GridPane.rowIndex="3" />
       <TextField fx:id="txtCantFiguras" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
       <Label text="Estado" GridPane.rowIndex="4" />
-      <TextField fx:id="txtEstado" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                         <DatePicker fx:id="dpFechaReserva" maxHeight="1.7976931348623157E308" maxWidth="Infinity" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-body-color: #BFE0FF; -fx-box-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-mark-color: #4B3F72; -fx-control-inner-background: white;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Con Caja" GridPane.rowIndex="5" />
                         <CheckBox fx:id="chkConCaja" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-mark-color: #4B3F72; -fx-box-border: #4B3F72; -fx-outer-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-body-color: white;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <ComboBox fx:id="cmbEstado" maxHeight="1.7976931348623157E308" maxWidth="Infinity" minHeight="20.0" promptText="Elegir..." style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-body-color: #BFE0FF; -fx-box-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-mark-color: #4B3F72;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
    </children>
                      <rowConstraints>
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />
@@ -92,7 +92,7 @@
       <TextField fx:id="txtEdad" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <Label text="Con Accesorio" GridPane.rowIndex="2" />
                         <CheckBox fx:id="chkConAccesorio" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-mark-color: #4B3F72; -fx-box-border: #4B3F72; -fx-outer-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-body-color: white;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <TextField fx:id="txtGenero" maxHeight="1.7976931348623157E308" minHeight="20.0" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" GridPane.columnIndex="1" />
+                        <ComboBox fx:id="cmbGenero" maxHeight="1.7976931348623157E308" maxWidth="Infinity" minHeight="20.0" promptText="Elegir..." style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-body-color: #BFE0FF; -fx-box-border: #4B3F72; -fx-inner-border: #4B3F72; -fx-mark-color: #4B3F72;" GridPane.columnIndex="1" />
    </children>
                      <rowConstraints>
    <RowConstraints minHeight="20.0" vgrow="ALWAYS" />

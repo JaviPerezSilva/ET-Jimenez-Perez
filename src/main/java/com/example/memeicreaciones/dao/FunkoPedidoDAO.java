@@ -72,8 +72,8 @@ public class FunkoPedidoDAO {
                  PreparedStatement ps = con.prepareStatement(sql)) {
 
                 psCliente.setString(1, huma.getCliente().getRutCliente());
-                psCliente.setString(2, huma.getCliente().getNombreCliente());
-                psCliente.setString(3, huma.getCliente().getTelefonoCliente());
+                psCliente.setString(2, huma.getCliente().getNombre());
+                psCliente.setString(3, huma.getCliente().getTelefono());
                 psCliente.executeUpdate();
 
                 ps.setString(1, huma.getCodigo());
@@ -103,8 +103,8 @@ public class FunkoPedidoDAO {
                  PreparedStatement ps = con.prepareStatement(sql)) {
 
                 psCliente.setString(1, masc.getCliente().getRutCliente());
-                psCliente.setString(2, masc.getCliente().getNombreCliente());
-                psCliente.setString(3, masc.getCliente().getTelefonoCliente());
+                psCliente.setString(2, masc.getCliente().getNombre());
+                psCliente.setString(3, masc.getCliente().getTelefono());
                 psCliente.executeUpdate();
 
                 ps.setString(1, masc.getCodigo());

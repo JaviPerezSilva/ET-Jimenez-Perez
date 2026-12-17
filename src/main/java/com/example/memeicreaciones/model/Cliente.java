@@ -22,19 +22,19 @@ public class Cliente {
         this.rutCliente = rutCliente;
     }
 
-    public String getNombreCliente() {
+    public String getNombre() {
         return nombre;
     }
 
-    public void setNombreCliente(String nombre) {
+    public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
-    public String getTelefonoCliente() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefonoCliente(String telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 }
