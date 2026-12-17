@@ -15,7 +15,7 @@ import java.time.LocalDate;
 
 public class PrincipalController {
     @FXML
-    private ComboBox cmbTipoPedido;
+    private ComboBox<String> cmbTipoPedido;
     @FXML
     private DatePicker dpFechaReserva;
     @FXML
@@ -23,9 +23,9 @@ public class PrincipalController {
     @FXML
     private TextField txtCantFiguras;
     @FXML
-    private TextField txtEstado;
+    private ComboBox<String> cmbEstado;
     @FXML
-    private TextField txtGenero;
+    private ComboBox<String> cmbGenero;
     @FXML
     private TextField txtEdad;
     @FXML
@@ -67,15 +67,18 @@ public class PrincipalController {
     @FXML
     private void initialize() {
         cmbTipoPedido.getItems().addAll("Funko Humano", "Funko Mascota");
-        txtGenero.setDisable(true);
         txtEdad.setDisable(true);
         chkConAccesorio.setDisable(true);
         cmbTipoMascota.setDisable(true);
+        cmbEstado.setDisable(true);
+        cmbGenero.setDisable(true);
         txtRazaMascota.setDisable(true);
         cmbTipoMascota.getItems().addAll("Gato", "Perro");
+        cmbEstado.getItems().addAll("Agendado", "En preparación", "Listo para Entrega","Entregado");
+        cmbGenero.getItems().addAll("Femenino", "Masculino");
         cmbTipoPedido.setOnAction((e) -> {
             String tipo = (String) cmbTipoPedido.getValue();
-            txtGenero.setDisable(!"Funko Humano".equals(tipo));
+            cmbGenero.setDisable(!"Funko Humano".equals(tipo));
             txtEdad.setDisable(!"Funko Humano".equals(tipo));
             chkConAccesorio.setDisable(!"Funko Humano".equals(tipo));
             cmbTipoMascota.setDisable(!"Funko Mascota".equals(tipo));
@@ -119,7 +122,7 @@ public class PrincipalController {
             LocalDate fechaReserva = dpFechaReserva.getValue();
             int cantFiguras = Integer.parseInt(txtCantFiguras.getText());
             String codigo = txtCodigo.getText();
-            String estado = txtEstado.getText();
+            String estado = (String) cmbEstado.getValue();
             boolean conCaja = chkConCaja.isSelected();
             Cliente cliente = new Cliente(
                     txtRutCliente.getText(),
@@ -132,7 +135,7 @@ public class PrincipalController {
                 return;
             }
             if (cmbTipoPedido.getValue().equals("Funko Humano")) {
-                String genero = txtGenero.getText();
+                String genero = (String) cmbEstado.getValue();
                 int edad = Integer.parseInt(txtEdad.getText());
                 boolean conAccesorio = chkConAccesorio.isSelected();
                 FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
@@ -187,13 +190,13 @@ public class PrincipalController {
         dpFechaReserva.setValue(seleccionado.getFechaReserva());
         txtCantFiguras.setText(String.valueOf(seleccionado.getCantFiguras()));
         txtCodigo.setText(String.valueOf(seleccionado.getCodigo()));
-        txtEstado.setText(seleccionado.isEstado());
+        cmbEstado.setValue(seleccionado.isEstado());
         txtRutCliente.setText(seleccionado.getCliente().getRutCliente());
         txtNombre.setText(seleccionado.getCliente().getNombre());
         txtTelefono.setText(seleccionado.getCliente().getTelefono());
         if (seleccionado instanceof FunkoHumano humano) {
             cmbTipoPedido.setValue("Funko Humano");
-            txtGenero.setText(humano.getGenero());
+            cmbGenero.setValue(humano.getGenero());
             txtEdad.setText(String.valueOf(humano.getEdad()));
             chkConAccesorio.setSelected(humano.isConAccesorio());
             chkConCaja.setSelected(humano.isConCaja());
@@ -210,9 +213,9 @@ public class PrincipalController {
         dpFechaReserva.setValue(null);
         txtCantFiguras.clear();
         txtCodigo.clear();
-        txtEstado.clear();
+        cmbEstado.setValue(null);
         chkConCaja.setSelected(false);
-        txtGenero.clear();
+        cmbGenero.setValue(null);
         txtEdad.clear();
         chkConAccesorio.setSelected(false);
         cmbTipoMascota.setValue(null);
@@ -226,35 +229,29 @@ public class PrincipalController {
         LocalDate fechaReserva = dpFechaReserva.getValue();
         int cantFiguras = Integer.parseInt(txtCantFiguras.getText());
         String codigo = txtCodigo.getText();
-        String estado = txtEstado.getText();
+        String estado = (String) cmbEstado.getValue();
         boolean conCaja = chkConCaja.isSelected();
         Cliente cliente = new Cliente(
                 txtRutCliente.getText(),
                 txtNombre.getText(),
                 txtTelefono.getText());
 
-        if (cmbTipoPedido.getValue().equals("Funko Humano")){
+        if (cmbTipoPedido.getValue().equals("Funko Humano")) {
             cmbTipoPedido.setValue("Funko Humano");
-            String genero = txtGenero.getText();
+            String genero = (String) cmbGenero.getValue();
             int edad = Integer.parseInt(txtEdad.getText());
             boolean conAccesorio = chkConAccesorio.isSelected();
-            FunkoHumano h= new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
-            dao.insertar(h);
-            try {
-                dao.actualizar(h);
-            } catch (SQLException ex) {
-                throw new RuntimeException(ex);
-            }
-        }
-        else {
+
+            FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado,
+                    cliente, genero, edad, conCaja, conAccesorio);
+            dao.actualizar(h);
+        } else {
             String tipoMascota = (String) cmbTipoMascota.getValue();
             String razaMascota = txtRazaMascota.getText();
-            FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado, cliente, tipoMascota, razaMascota, conCaja);
-            try {
-                dao.actualizar(m);
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
+
+            FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado,
+                    cliente, tipoMascota, razaMascota, conCaja);
+            dao.actualizar(m);
         }
         limpiar();
         cargarFunkoPedidos();
