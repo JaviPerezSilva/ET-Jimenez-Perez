@@ -20,23 +20,23 @@ public class FunkoPedidoDAO {
     public List<FunkoPedido> listarTodos() throws PersistenciaException {
         List<FunkoPedido> listaFunkoPedidos = new ArrayList<>();
         String sql = "SELECT p.codigo, p.fechaReserva, p.cantFiguras, p.estado, p.id_tipo,\n" +
-                     "p.genero, p.edad, p.conAccesorio, p.tipoMascota, p.razaMascota, p.conCaja,\n" +
-                     "c.rut, c.nombre, c.telefono\n" +
-                     "FROM pedidoporcelana p\n" +
-                     "JOIN cliente c ON c.rut = p.rutCliente\n" +
-                     "ORDER BY p.codigo\n";
+                "p.genero, p.edad, p.conAccesorio, p.tipoMascota, p.razaMascota, p.conCaja,\n" +
+                "c.rut, c.nombre, c.telefono\n" +
+                "FROM pedidoporcelana p\n" +
+                "JOIN cliente c ON c.rut = p.rutCliente\n" +
+                "ORDER BY p.codigo\n";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             int tipo;
             while (rs.next()) {
-                tipo= rs.getInt("id_tipo");
+                tipo = rs.getInt("id_tipo");
                 Cliente cliente = new Cliente(
                         rs.getString("rut"),
                         rs.getString("nombre"),
                         rs.getString("telefono"));
-                if (tipo ==1)
+                if (tipo == 1)
                     listaFunkoPedidos.add(new FunkoHumano(rs.getDate("fechaReserva").toLocalDate(),
                             rs.getInt("cantFiguras"),
                             rs.getString("codigo"),
@@ -46,7 +46,7 @@ public class FunkoPedidoDAO {
                             rs.getInt("edad"),
                             rs.getBoolean("conAccesorio"),
                             rs.getBoolean("conCaja")));
-                else if (tipo==2)
+                else if (tipo == 2)
                     listaFunkoPedidos.add(new FunkoMascota(rs.getDate("fechaReserva").toLocalDate(),
                             rs.getInt("cantFiguras"),
                             rs.getString("codigo"),
@@ -61,6 +61,7 @@ public class FunkoPedidoDAO {
         }
         return listaFunkoPedidos;
     }
+
     public void insertar(FunkoPedido funkoPedido) throws PersistenciaException {
         if (funkoPedido instanceof FunkoHumano huma) {
             String sqlCliente = "INSERT INTO cliente (rut, nombre, telefono) VALUES (?, ?, ?) "
@@ -127,14 +128,77 @@ public class FunkoPedidoDAO {
             throw new PersistenciaException("Tipo de pedido no soportado.");
         }
     }
-    public void eliminar(String codigo) throws PersistenciaException{
-        String sql = "DELETE FROM pedidoporcelana where CODIGO = ?";
-        try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1,codigo);
-            if (ps.executeUpdate() == 0) {
-                throw new PersistenciaException("No se encontro pedido con codigo" + codigo + "para eliminar");
-            }
 
-        }catch (SQLException e) {
-            throw new PersistenciaException("Error al eliminar el pedido");}}}
+    public void actualizar(FunkoPedido funkoPedido) throws PersistenciaException {
+        String sqlCliente = "UPDATE cliente SET rut = ?, nombre = ?, telefono = ?";
+        if (funkoPedido instanceof FunkoHumano huma) {
+            String sql = "UPDATE pedidoporcelana SET fechaReserva = ?,cantFiguras = ?,estado = ?,rutCliente = ?,id_tipo = 1,genero = ?,edad = ?,conAccesorio = ?,tipoMascota = NULL,razaMascota = NULL,conCaja = ? WHERE CODIGO = ?";
+            try (Connection con = DatabaseConnection.getConnection();
+                 PreparedStatement psCliente = con.prepareStatement(sqlCliente);
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+
+                psCliente.setString(1, huma.getCliente().getRutCliente());
+                psCliente.setString(2, huma.getCliente().getNombreCliente());
+                psCliente.setString(3, huma.getCliente().getTelefonoCliente());
+                psCliente.executeUpdate();
+
+                ps.setDate(1, Date.valueOf(huma.getFechaReserva()));
+                ps.setInt(2, huma.getCantFiguras());
+                ps.setString(3, huma.isEstado());
+                ps.setString(4, huma.getCliente().getRutCliente());
+                ps.setString(5, huma.getGenero());
+                ps.setInt(6, huma.getEdad());
+                ps.setBoolean(7, huma.isConAccesorio());
+                ps.setBoolean(8, huma.isConCaja());
+                ps.setString(9, huma.getCodigo());
+
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se encontro pedido con codigo " + huma.getCodigo() + " para actualizar");
+                }
+            } catch (SQLException e) {
+                throw new PersistenciaException("Error al actualizar el pedido", e);
+            }
+        } else if (funkoPedido instanceof FunkoMascota masc) {
+            String sql = "UPDATE pedidoporcelana SET fechaReserva = ?,cantFiguras = ?,estado = ?,rutCliente = ?,id_tipo = 2,genero = NULL,edad = NULL,conAccesorio = NULL,tipoMascota = ?,razaMascota = ?,conCaja = ? WHERE CODIGO = ?";
+            try (Connection con = DatabaseConnection.getConnection();
+                 PreparedStatement psCliente = con.prepareStatement(sqlCliente);
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+
+                psCliente.setString(1, masc.getCliente().getRutCliente());
+                psCliente.setString(2, masc.getCliente().getNombreCliente());
+                psCliente.setString(3, masc.getCliente().getTelefonoCliente());
+                psCliente.executeUpdate();
+
+                ps.setDate(1, Date.valueOf(masc.getFechaReserva()));
+                ps.setInt(2, masc.getCantFiguras());
+                ps.setString(3, masc.isEstado());
+                ps.setString(4, masc.getCliente().getRutCliente());
+                ps.setString(5, masc.getTipoMascota());
+                ps.setString(6, masc.getRazaMascota());
+                ps.setBoolean(7, masc.isConCaja());
+                ps.setString(8, masc.getCodigo());
+
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se encontro pedido con codigo " + masc.getCodigo() + " para actualizar");
+                }
+            } catch (SQLException e) {
+                throw new PersistenciaException("Error al actualizar el pedido", e);
+            }
+        }else{
+            throw new PersistenciaException("Tipo de pedido no soportado.");
+        }
+    }
+        public void eliminar (String codigo) throws PersistenciaException {
+            String sql = "DELETE FROM pedidoporcelana where CODIGO = ?";
+            try (Connection con = DatabaseConnection.getConnection();
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, codigo);
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("No se encontro pedido con codigo" + codigo + "para eliminar");
+                }
+
+            } catch (SQLException e) {
+                throw new PersistenciaException("Error al eliminar el pedido");
+            }
+        }
+    }
