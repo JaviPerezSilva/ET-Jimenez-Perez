@@ -1,5 +1,8 @@
 package com.example.memeicreaciones;
 
+import com.example.memeicreaciones.controller.PrincipalController;
+import com.example.memeicreaciones.dao.FunkoPedidoDAOImpl;
+import com.example.memeicreaciones.repository.FunkoPedidoRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -18,10 +21,11 @@ public class App extends Application {
             System.exit(0);
         }
         FXMLLoader loader = new FXMLLoader(vista);
+        loader.setControllerFactory(c ->
+                new PrincipalController(new FunkoPedidoRepository(new FunkoPedidoDAOImpl())));
         Parent root = loader.load();
-        //*PrincipalController controller = loader.getController();
+
         stage.setTitle("Memei Creaciones");
-        //*stage.setOnCloseRequest(event -> controller.confirmarCierre(event));
         stage.setScene(new Scene(root));
         stage.setMinWidth(900);
         stage.setMinHeight(500);

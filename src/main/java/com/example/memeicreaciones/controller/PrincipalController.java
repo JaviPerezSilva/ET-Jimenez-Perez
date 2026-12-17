@@ -1,8 +1,8 @@
 package com.example.memeicreaciones.controller;
 
-import com.example.memeicreaciones.dao.FunkoPedidoDAO;
 import com.example.memeicreaciones.dao.PersistenciaException;
 import com.example.memeicreaciones.model.*;
+import com.example.memeicreaciones.repository.FunkoPedidoRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -10,7 +10,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.sql.SQLException;
 import java.time.LocalDate;
 
 public class PrincipalController {
@@ -61,7 +60,10 @@ public class PrincipalController {
     @FXML
     private TableColumn<FunkoPedido, Integer> colPrecioFinal;
 
-    private final FunkoPedidoDAO dao = new FunkoPedidoDAO();
+    private final FunkoPedidoRepository repo;
+    public PrincipalController(FunkoPedidoRepository repo) {
+        this.repo = repo;
+    }
     private final ObservableList<FunkoPedido> listaFunkoPedidos = FXCollections.observableArrayList();
 
     @FXML
@@ -70,7 +72,6 @@ public class PrincipalController {
         txtEdad.setDisable(true);
         chkConAccesorio.setDisable(true);
         cmbTipoMascota.setDisable(true);
-        cmbEstado.setDisable(true);
         cmbGenero.setDisable(true);
         txtRazaMascota.setDisable(true);
         cmbTipoMascota.getItems().addAll("Gato", "Perro");
@@ -109,7 +110,7 @@ public class PrincipalController {
 
     public void cargarFunkoPedidos() {
         try {
-            listaFunkoPedidos.setAll(dao.listarTodos());
+            listaFunkoPedidos.setAll(repo.listarTodos());
             lblMensaje.setText("Productos cargados: " + getFunkoPedido().size());
         } catch (PersistenciaException e) {
             mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
@@ -135,16 +136,16 @@ public class PrincipalController {
                 return;
             }
             if (cmbTipoPedido.getValue().equals("Funko Humano")) {
-                String genero = (String) cmbEstado.getValue();
+                String genero = (String) cmbGenero.getValue();
                 int edad = Integer.parseInt(txtEdad.getText());
                 boolean conAccesorio = chkConAccesorio.isSelected();
                 FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
-                dao.insertar(h);
+                repo.insertar(h);
             } else {
                 String tipoMascota = (String) cmbTipoMascota.getValue();
                 String razaMascota = txtRazaMascota.getText();
                 FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado, cliente, tipoMascota, razaMascota, conCaja);
-                dao.insertar(m);
+                repo.insertar(m);
             }
             cargarFunkoPedidos();
         } catch (PersistenciaException e) {
@@ -169,7 +170,7 @@ public class PrincipalController {
         confirmacion.setContentText("Esta acción quitará el registro de la lista actual.");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             try {
-                dao.eliminar(seleccionado.getCodigo());
+                repo.eliminar(seleccionado.getCodigo());
                 cargarFunkoPedidos();
             } catch (PersistenciaException e) {
                 mostrarError("No fue posible eliminar el pedido.", e);
@@ -179,14 +180,7 @@ public class PrincipalController {
     @FXML
     private void seleccionarFunkoPedido(){
         FunkoPedido seleccionado = tblFunkoPedido.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-            alerta.setTitle("Selecciona un Pedido");
-            alerta.setHeaderText(null);
-            alerta.setContentText("Selecciona una fila de la tabla antes de eliminar.");
-            alerta.showAndWait();
-            return;
-        }
+        if (seleccionado == null) return;
         dpFechaReserva.setValue(seleccionado.getFechaReserva());
         txtCantFiguras.setText(String.valueOf(seleccionado.getCantFiguras()));
         txtCodigo.setText(String.valueOf(seleccionado.getCodigo()));
@@ -205,13 +199,15 @@ public class PrincipalController {
             cmbTipoMascota.setValue(mascota.getTipoMascota());
             txtRazaMascota.setText(mascota.getRazaMascota());
             chkConCaja.setSelected(mascota.isConCaja());
-        }txtCodigo.setDisable(true);
+        }
+        txtCodigo.setDisable(true);
     }
     @FXML
     private void limpiar(){
         cmbTipoPedido.setValue(null);
         dpFechaReserva.setValue(null);
         txtCantFiguras.clear();
+        txtCodigo.setDisable(false);
         txtCodigo.clear();
         cmbEstado.setValue(null);
         chkConCaja.setSelected(false);
@@ -244,13 +240,13 @@ public class PrincipalController {
                 boolean conAccesorio = chkConAccesorio.isSelected();
                 FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado,
                     cliente, genero, edad, conCaja, conAccesorio);
-                dao.actualizar(h);
+                repo.actualizar(h);
             } else {
                 String tipoMascota = (String) cmbTipoMascota.getValue();
                 String razaMascota = txtRazaMascota.getText();
                 FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado,
                     cliente, tipoMascota, razaMascota, conCaja);
-                dao.actualizar(m);
+                repo.actualizar(m);
         }
         limpiar();
         cargarFunkoPedidos();
