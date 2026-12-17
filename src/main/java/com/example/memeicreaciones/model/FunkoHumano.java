@@ -60,6 +60,7 @@ public class FunkoHumano extends FunkoPedido implements ConCaja{
     public int calcularPrecioFinal() {
         int precio = PRECIO_BASE;
         precio += calcularAjusteCaja();
+        if (conAccesorio) precio += 1000;
         return precio;
     }
 }

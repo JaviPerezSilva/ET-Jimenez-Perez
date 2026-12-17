@@ -48,6 +48,7 @@ public class FunkoMascota extends FunkoPedido implements ConCaja{
     public int calcularPrecioFinal() {
         int precio = PRECIO_BASE;
         precio += calcularAjusteCaja();
+        if ("Perro".equals(tipoMascota)) precio += 3000;
         return precio;
     }
 }

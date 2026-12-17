@@ -75,7 +75,7 @@ public class PrincipalController {
         cmbGenero.setDisable(true);
         txtRazaMascota.setDisable(true);
         cmbTipoMascota.getItems().addAll("Gato", "Perro");
-        cmbEstado.getItems().addAll("Agendado", "En preparación", "Listo para Entrega","Entregado");
+        cmbEstado.getItems().addAll("Agendado", "En Proceso", "Listo para Entrega", "Entregado");
         cmbGenero.getItems().addAll("Femenino", "Masculino");
         cmbTipoPedido.setOnAction((e) -> {
             String tipo = (String) cmbTipoPedido.getValue();
