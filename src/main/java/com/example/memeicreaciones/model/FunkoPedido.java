@@ -1,7 +1,6 @@
 package com.example.memeicreaciones.model;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public abstract class FunkoPedido {
     protected static final int PRECIO_BASE = 35000;
@@ -46,7 +45,7 @@ public abstract class FunkoPedido {
         this.codigo = codigo;
     }
 
-    public String isEstado() {
+    public String getEstado() {
         return estado;
     }
 

@@ -78,7 +78,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
                 ps.setString(1, huma.getCodigo());
                 ps.setDate(2, Date.valueOf(huma.getFechaReserva()));
                 ps.setInt(3, huma.getCantFiguras());
-                ps.setString(4, huma.isEstado());
+                ps.setString(4, huma.getEstado());
                 ps.setString(5, huma.getCliente().getRutCliente());
                 ps.setInt(6, 1);
                 ps.setString(7, huma.getGenero());
@@ -109,7 +109,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
                 ps.setString(1, masc.getCodigo());
                 ps.setDate(2, Date.valueOf(masc.getFechaReserva()));
                 ps.setInt(3, masc.getCantFiguras());
-                ps.setString(4, masc.isEstado());
+                ps.setString(4, masc.getEstado());
                 ps.setString(5, masc.getCliente().getRutCliente());
                 ps.setInt(6, 2);
                 ps.setString(7, masc.getTipoMascota());
@@ -144,7 +144,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
 
                 ps.setDate(1, Date.valueOf(huma.getFechaReserva()));
                 ps.setInt(2, huma.getCantFiguras());
-                ps.setString(3, huma.isEstado());
+                ps.setString(3, huma.getEstado());
                 ps.setString(4, huma.getCliente().getRutCliente());
                 ps.setString(5, huma.getGenero());
                 ps.setInt(6, huma.getEdad());
@@ -171,7 +171,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
 
                 ps.setDate(1, Date.valueOf(masc.getFechaReserva()));
                 ps.setInt(2, masc.getCantFiguras());
-                ps.setString(3, masc.isEstado());
+                ps.setString(3, masc.getEstado());
                 ps.setString(4, masc.getCliente().getRutCliente());
                 ps.setString(5, masc.getTipoMascota());
                 ps.setString(6, masc.getRazaMascota());

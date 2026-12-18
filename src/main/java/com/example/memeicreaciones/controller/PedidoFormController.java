@@ -95,7 +95,7 @@ public class PedidoFormController {
         dpFechaReserva.setValue(seleccionado.getFechaReserva());
         txtCantFiguras.setText(String.valueOf(seleccionado.getCantFiguras()));
         txtCodigo.setText(String.valueOf(seleccionado.getCodigo()));
-        cmbEstado.setValue(seleccionado.isEstado());
+        cmbEstado.setValue(seleccionado.getEstado());
         txtRutCliente.setText(seleccionado.getCliente().getRutCliente());
         txtNombre.setText(seleccionado.getCliente().getNombre());
         txtTelefono.setText(seleccionado.getCliente().getTelefono());

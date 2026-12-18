@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.util.Date;
 
 public class FunkoHumano extends FunkoPedido implements ConCaja{
-    private static final int PRECIO_CAJA = 10000;
     private static final int RECARGO_ACCESORIO = 1000;
 
     private String genero;
