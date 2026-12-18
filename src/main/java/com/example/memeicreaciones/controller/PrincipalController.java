@@ -151,8 +151,8 @@ public class PrincipalController {
                 return;
             }
             String codigoFor = codigo.trim();
-            if (!codigoFor.matches("^[A-Za-z0-9_-]{3,15}$")){
-                lblMensaje.setText("Codigo Invalido");
+            if (!codigoFor.matches("^P\\d{3}$")) {
+                lblMensaje.setText("Código inválido: debe ser la letra P y 3 dígitos, ej. P005");
                 return;
             }
             boolean codigoRep =repo.listarTodos().stream().anyMatch(p -> p.getCodigo().equalsIgnoreCase(codigoFor));
@@ -371,11 +371,11 @@ public class PrincipalController {
             String telefonoFor = telefono.trim();
 
             if (!rutFor.matches("^\\d{7,8}-[\\dkK]$")) {
-                lblMensaje.setText("Formato del rut invalido: Debe tener formato 12345678-9");
+                lblMensaje.setText("RUT inválido: usa el formato 12345678-9");
                 return;
             }
             if (!telefonoFor.matches("^\\+?[0-9\\s-]{8,15}$")){
-                lblMensaje.setText("Telefono Invalido");
+                lblMensaje.setText("Teléfono inválido: debe tener 9 dígitos y empezar con 9, ej. 912345678");
                 return;
             }
 
