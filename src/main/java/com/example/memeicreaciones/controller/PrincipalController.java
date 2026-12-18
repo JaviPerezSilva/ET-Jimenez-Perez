@@ -1,26 +1,28 @@
 package com.example.memeicreaciones.controller;
 
 import com.example.memeicreaciones.dao.PersistenciaException;
-import com.example.memeicreaciones.model.*;
+import com.example.memeicreaciones.model.Cliente;
+import com.example.memeicreaciones.model.FunkoHumano;
+import com.example.memeicreaciones.model.FunkoMascota;
+import com.example.memeicreaciones.model.FunkoPedido;
 import com.example.memeicreaciones.repository.FunkoPedidoRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.collections.transformation.FilteredList;
-import javafx.collections.transformation.SortedList;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import javafx.scene.input.MouseEvent;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.Locale;
 
 public class PrincipalController {
     @FXML

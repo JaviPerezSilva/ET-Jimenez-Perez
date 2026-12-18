@@ -1,7 +1,6 @@
 package com.example.memeicreaciones.model;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public class FunkoHumano extends FunkoPedido implements ConCaja{
     private static final int RECARGO_ACCESORIO = 1000;

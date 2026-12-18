@@ -1,7 +1,10 @@
 package com.example.memeicreaciones.controller;
 
 import com.example.memeicreaciones.dao.PersistenciaException;
-import com.example.memeicreaciones.model.*;
+import com.example.memeicreaciones.model.Cliente;
+import com.example.memeicreaciones.model.FunkoHumano;
+import com.example.memeicreaciones.model.FunkoMascota;
+import com.example.memeicreaciones.model.FunkoPedido;
 import com.example.memeicreaciones.repository.FunkoPedidoRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;

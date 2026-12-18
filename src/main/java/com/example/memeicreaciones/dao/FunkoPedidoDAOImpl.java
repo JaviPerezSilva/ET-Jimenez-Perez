@@ -7,10 +7,6 @@ import com.example.memeicreaciones.model.FunkoMascota;
 import com.example.memeicreaciones.model.FunkoPedido;
 
 import java.sql.*;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -60,6 +56,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
         }
         return listaFunkoPedidos;
     }
+
     @Override
     public void insertar(FunkoPedido funkoPedido) throws PersistenciaException {
         if (funkoPedido instanceof FunkoHumano huma) {
@@ -127,6 +124,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
             throw new PersistenciaException("Tipo de pedido no soportado.");
         }
     }
+
     @Override
     public void actualizar(FunkoPedido funkoPedido) throws PersistenciaException {
         String sqlCliente = "INSERT INTO cliente (rut, nombre, telefono) VALUES (?, ?, ?) "
@@ -184,21 +182,22 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
             } catch (SQLException e) {
                 throw new PersistenciaException("Error al actualizar el pedido", e);
             }
-        }else{
+        } else {
             throw new PersistenciaException("Tipo de pedido no soportado.");
         }
     }
+
     @Override
-    public void eliminar (String codigo) throws PersistenciaException {
-        String sql = "DELETE FROM pedidoporcelana where CODIGO = ?";
+    public void eliminar(String codigo) throws PersistenciaException {
+        String sql = "DELETE FROM pedidoporcelana WHERE codigo = ?";
         try (Connection con = DatabaseConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, codigo);
             if (ps.executeUpdate() == 0) {
-                throw new PersistenciaException("No se encontro pedido con codigo" + codigo + "para eliminar");
+                throw new PersistenciaException("No se encontró un pedido con código " + codigo + " para eliminar");
             }
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al eliminar el pedido");
+            throw new PersistenciaException("Error al eliminar el pedido", e);
         }
     }
-    }
+}

@@ -1,6 +1,7 @@
 package com.example.memeicreaciones.repository;
 
-import com.example.memeicreaciones.dao.*;
+import com.example.memeicreaciones.dao.FunkoPedidoDAO;
+import com.example.memeicreaciones.dao.PersistenciaException;
 import com.example.memeicreaciones.model.FunkoPedido;
 
 import java.util.List;
