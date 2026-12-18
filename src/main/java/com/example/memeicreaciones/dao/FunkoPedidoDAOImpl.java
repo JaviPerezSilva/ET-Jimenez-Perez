@@ -66,6 +66,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
             try (Connection con = DatabaseConnection.getConnection();
                  PreparedStatement psCliente = con.prepareStatement(sqlCliente);
                  PreparedStatement ps = con.prepareStatement(sql)) {
+                 con.setAutoCommit(false);
 
                 psCliente.setString(1, huma.getCliente().getRutCliente());
                 psCliente.setString(2, huma.getCliente().getNombre());
@@ -86,6 +87,7 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
                 if (ps.executeUpdate() == 0) {
                     throw new PersistenciaException("No se pudo insertar el pedido Funko Humano.");
                 }
+                con.commit();
             } catch (SQLException e) {
                 throw new PersistenciaException("Error al insertar pedido Funko Humano", e);
             }
@@ -97,6 +99,8 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
             try (Connection con = DatabaseConnection.getConnection();
                  PreparedStatement psCliente = con.prepareStatement(sqlCliente);
                  PreparedStatement ps = con.prepareStatement(sql)) {
+                con.setAutoCommit(false);
+
 
                 psCliente.setString(1, masc.getCliente().getRutCliente());
                 psCliente.setString(2, masc.getCliente().getNombre());
@@ -116,6 +120,8 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
                 if (ps.executeUpdate() == 0) {
                     throw new PersistenciaException("No se pudo insertar el pedido Funko Mascota.");
                 }
+                con.commit();
+
             } catch (SQLException e) {
                 throw new PersistenciaException("Error al insertar pedido Funko Mascota", e);
             }
@@ -134,6 +140,9 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
             try (Connection con = DatabaseConnection.getConnection();
                  PreparedStatement psCliente = con.prepareStatement(sqlCliente);
                  PreparedStatement ps = con.prepareStatement(sql)) {
+                con.setAutoCommit(false);
+
+
 
                 psCliente.setString(1, huma.getCliente().getRutCliente());
                 psCliente.setString(2, huma.getCliente().getNombre());
@@ -153,6 +162,8 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
                 if (ps.executeUpdate() == 0) {
                     throw new PersistenciaException("No se encontro pedido con codigo " + huma.getCodigo() + " para actualizar");
                 }
+                con.commit();
+
             } catch (SQLException e) {
                 throw new PersistenciaException("Error al actualizar el pedido", e);
             }
@@ -161,6 +172,8 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
             try (Connection con = DatabaseConnection.getConnection();
                  PreparedStatement psCliente = con.prepareStatement(sqlCliente);
                  PreparedStatement ps = con.prepareStatement(sql)) {
+                con.setAutoCommit(false);
+
 
                 psCliente.setString(1, masc.getCliente().getRutCliente());
                 psCliente.setString(2, masc.getCliente().getNombre());
@@ -179,6 +192,8 @@ public class FunkoPedidoDAOImpl implements FunkoPedidoDAO {
                 if (ps.executeUpdate() == 0) {
                     throw new PersistenciaException("No se encontro pedido con codigo " + masc.getCodigo() + " para actualizar");
                 }
+                con.commit();
+
             } catch (SQLException e) {
                 throw new PersistenciaException("Error al actualizar el pedido", e);
             }

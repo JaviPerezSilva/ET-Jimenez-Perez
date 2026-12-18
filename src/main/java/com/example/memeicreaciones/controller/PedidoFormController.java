@@ -190,6 +190,12 @@ public class PedidoFormController {
                 lblMensaje.setText("Teléfono inválido: debe tener 9 dígitos y empezar con 9, ej. 912345678");
                 return;
             }
+            boolean rutConOtroNombre = repo.listarTodos().stream().anyMatch
+                    (p ->p.getCliente().getRutCliente().equals(rutFor) && !p.getCliente().getNombre().equalsIgnoreCase(nombreFor));
+            if (rutConOtroNombre) {
+                lblMensaje.setText("El rut " + rutFor + " ya esta registrado con otro nombre");
+                return;
+            }
             Cliente cliente = new Cliente(rutFor, nombreFor, telefonoFor);
             if (tipoPedido.equals("Funko Humano")) {
                 String genero = cmbGenero.getValue();
