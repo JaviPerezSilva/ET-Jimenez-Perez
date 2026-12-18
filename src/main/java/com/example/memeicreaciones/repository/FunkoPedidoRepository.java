@@ -15,4 +15,7 @@ public class FunkoPedidoRepository {
     public void insertar(FunkoPedido p) throws PersistenciaException { dao.insertar(p); }
     public void actualizar(FunkoPedido p) throws PersistenciaException { dao.actualizar(p); }
     public void eliminar(String codigo) throws PersistenciaException { dao.eliminar(codigo); }
+    public void eliminar(FunkoPedido pedido) throws PersistenciaException {
+        eliminar(pedido.getCodigo());
+    }
 }

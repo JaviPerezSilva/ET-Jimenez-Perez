@@ -170,7 +170,7 @@ public class PrincipalController {
         confirmacion.setContentText("Esta acción quitará el registro de la base de datos.");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             try {
-                repo.eliminar(seleccionado.getCodigo());
+                repo.eliminar(seleccionado);
                 cargarFunkoPedidos();
             } catch (PersistenciaException e) {
                 mostrarError("No fue posible eliminar el pedido.", e);
