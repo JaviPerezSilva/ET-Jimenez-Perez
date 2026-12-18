@@ -96,9 +96,7 @@ public class PrincipalController {
         }
     }
     private void filtroBusqueda(){
-        String filtro = (txtBuscar == null || txtBuscar.getText() == null)
-                ? ""
-                : txtBuscar.getText().trim().toLowerCase();
+        String filtro = (txtBuscar == null txtBuscar.getText() == null) ? "" : txtBuscar.getText().trim().toLowerCase();
         pedidosFiltrados.setPredicate(pedido -> {
             if (pedido == null  ){
                 return false;
@@ -107,7 +105,9 @@ public class PrincipalController {
                 return true;
             }
             String codigo = pedido.getCodigo() == null ? "" : pedido.getCodigo().toLowerCase();
-            return codigo.contains(filtro);
+            Cliente cliente = pedido.getCliente();
+            String rut = (cliente == null cliente.getRutCliente() == null) ? "" : cliente.getRutCliente().toLowerCase();
+            return codigo.contains(filtro) || rut.contains(filtro);
         });
     }
 

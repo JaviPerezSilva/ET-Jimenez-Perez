@@ -183,7 +183,7 @@ public class PedidoFormController {
                 lblMensaje.setText("RUT inválido: usa el formato 12345678-9");
                 return;
             }
-            if (!telefonoFor.matches("^\\+?[0-9\\s-]{8,15}$")) {
+            if (!telefonoFor.matches("^9\\d{8}$")){
                 lblMensaje.setText("Teléfono inválido: debe tener 9 dígitos y empezar con 9, ej. 912345678");
                 return;
             }
@@ -200,8 +200,11 @@ public class PedidoFormController {
                     lblMensaje.setText("Se debe ingresar la edad");
                     return;
                 }
-                int edad = Integer.parseInt(edadTxt);
-
+                if (!edadTxt.trim().matches("\\d{1,3}")) {
+                    lblMensaje.setText("La edad debe ser un número entero");
+                    return;
+                }
+                int edad = Integer.parseInt(edadTxt.trim());
                 if (edad < 1 || edad > 120) {
                     lblMensaje.setText("Edad invalida: debe estar entre 1 y 120");
                     return;
@@ -271,7 +274,11 @@ public class PedidoFormController {
                 lblMensaje.setText("Se debe ingresar la  cantidad de figuras");
                 return;
             }
-            int cantFiguras =Integer.parseInt(cantTxt);
+            if (!cantTxt.trim().matches("\\d{1,3}")) {
+                lblMensaje.setText("La cantidad de figuras debe ser un número entero");
+                return;
+            }
+            int cantFiguras = Integer.parseInt(cantTxt.trim());
             if (cantFiguras < 1 || cantFiguras > 10) {
                 lblMensaje.setText("Cantidad invalida: Cantidad debe ser entre 1 y 10");
                 return;
@@ -291,6 +298,10 @@ public class PedidoFormController {
             String rutFor = rut.trim();
             String nombreFor = nombre.trim();
             String telefonoFor = telefono.trim();
+            if (nombreFor.length() > 100) {
+                lblMensaje.setText("El nombre puede tener como máximo 100 caracteres");
+                return;
+            }
 
             if (!rutFor.matches("^\\d{7,8}-[\\dkK]$")) {
                 lblMensaje.setText("RUT inválido: usa el formato 12345678-9");
@@ -327,8 +338,11 @@ public class PedidoFormController {
 
             }else{
                 String tipoMascota = cmbTipoMascota.getValue();
-                String razaMascota = txtRazaMascota.getText();
-
+                String razaMascota = txtRazaMascota.getText().trim();
+                if (razaMascota.length() > 30) {
+                    lblMensaje.setText("La raza puede tener como máximo 30 caracteres");
+                    return;
+                }
                 if (tipoMascota == null || tipoMascota.isBlank()){
                     lblMensaje.setText("Se debe seleccionar el tipo de mascota");
                     return;
