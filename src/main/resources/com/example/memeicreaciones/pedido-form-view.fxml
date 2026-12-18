@@ -79,7 +79,7 @@
                      </children>
                   </VBox>
 
-                  <VBox fx:id="pnlVentaLibre" styleClass="panel">
+                  <VBox fx:id="pnlFunkoHumano" styleClass="panel">
                      <children>
                         <Label maxWidth="Infinity" styleClass="panel-titulo-verde" text="Funko Humano" />
                         <GridPane hgap="8.0" styleClass="panel-cuerpo-verde" vgap="6.0">
@@ -109,7 +109,7 @@
                      </children>
                   </VBox>
 
-                  <VBox fx:id="pnlReceta" styleClass="panel">
+                  <VBox fx:id="pnlFunkoMascota" styleClass="panel">
                      <children>
                         <Label maxWidth="Infinity" styleClass="panel-titulo-rosa" text="Funko Mascota" />
                         <GridPane hgap="8.0" styleClass="panel-cuerpo-rosa" vgap="6.0">
