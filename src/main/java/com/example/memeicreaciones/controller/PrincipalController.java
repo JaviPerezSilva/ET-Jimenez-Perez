@@ -153,6 +153,7 @@ public class PrincipalController {
             String codigoFor = codigo.trim();
             if (!codigoFor.matches("^[A-Za-z0-9_-]{3,15}$")){
                 lblMensaje.setText("Codigo Invalido");
+                return;
             }
             boolean codigoRep =repo.listarTodos().stream().anyMatch(p -> p.getCodigo().equalsIgnoreCase(codigoFor));
             if (codigoRep){
@@ -169,11 +170,11 @@ public class PrincipalController {
                 return;
             }
             if(rut.isEmpty()){
-                lblMensaje.setText("Se debe ingresar Ingrese rut de cliente");
+                lblMensaje.setText("Ingresa el RUT del cliente");
                 return;
             }
             if(nombre.isEmpty()){
-                lblMensaje.setText("Se debe ingresar Ingrese nombre de cliente");
+                lblMensaje.setText("Ingresa el nombre del cliente");
                 return;
             }
             if(telefono.isEmpty()){
@@ -185,11 +186,11 @@ public class PrincipalController {
             String telefonoFor = telefono.trim();
 
             if (!rutFor.matches("^\\d{7,8}-[\\dkK]$")) {
-                lblMensaje.setText("Formato del rut invalido: Debe tener formato 12345678-9)");
+                lblMensaje.setText("RUT inválido: usa el formato 12345678-9");
                 return;
             }
             if (!telefonoFor.matches("^\\+?[0-9\\s-]{8,15}$")){
-                lblMensaje.setText("Telefono Invalido");
+                lblMensaje.setText("Teléfono inválido: debe tener 9 dígitos y empezar con 9, ej. 912345678");
                 return;
             }
             Cliente cliente = new Cliente(rutFor,nombreFor,telefonoFor);
@@ -212,7 +213,7 @@ public class PrincipalController {
                     return;
                 }
                 boolean conAccesorio = chkConAccesorio.isSelected();
-                FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
+                FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigoFor, estado, cliente, genero, edad, conCaja, conAccesorio);
                 repo.insertar(h);
 
             }else{
@@ -220,14 +221,14 @@ public class PrincipalController {
                 String razaMascota = txtRazaMascota.getText();
 
                 if (tipoMascota == null || tipoMascota.isBlank()){
-                    lblMensaje.setText("Se debe selecionar el tipo de mascota");
+                    lblMensaje.setText("Se debe seleccionar el tipo de mascota");
                     return;
                 }
                 if (razaMascota.isEmpty()) {
                     lblMensaje.setText("Se debe ingresar la raza de la mascota");
                     return;
                 }
-                FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado, cliente, tipoMascota, razaMascota, conCaja);
+                FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigoFor, estado, cliente, tipoMascota, razaMascota, conCaja);
                 repo.insertar(m);
             }
 
@@ -328,6 +329,7 @@ public class PrincipalController {
             }
             if (tipoPedido == null || tipoPedido.isBlank()){
                 lblMensaje.setText("Se debe seleccionar tipo de pedido");
+                return;
             }
 
             if (codigo.isBlank()){
@@ -339,8 +341,9 @@ public class PrincipalController {
                 lblMensaje.setText("Codigo Invalido");
                 return;
             }
-            if (estado.isBlank()){
-                lblMensaje.setText("Se debe seleccionar estado del pedido");
+            if (estado == null || estado.isBlank()) {
+                lblMensaje.setText("Se debe seleccionar el estado del pedido");
+                return;
             }
             if(cantTxt.isEmpty()){
                 lblMensaje.setText("Se debe ingresar la  cantidad de figuras");
@@ -389,7 +392,7 @@ public class PrincipalController {
                 }
                 boolean conAccesorio = chkConAccesorio.isSelected();
                 FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
-                repo.insertar(h);
+                repo.actualizar(h);
 
             }else{
                 String tipoMascota = cmbTipoMascota.getValue();
@@ -404,7 +407,7 @@ public class PrincipalController {
                     return;
                 }
                 FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado, cliente, tipoMascota, razaMascota, conCaja);
-                repo.insertar(m);
+                repo.actualizar(m);
             }
         limpiar();
         cargarFunkoPedidos();

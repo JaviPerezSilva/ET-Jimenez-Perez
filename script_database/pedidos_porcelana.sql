@@ -83,7 +83,7 @@ INSERT INTO `pedidoporcelana` (`codigo`, `fechaReserva`, `cantFiguras`, `estado`
 ('P001', '2026-12-20', 2, 'Agendado', '12345678-9', 1, 'Femenino', 30, 1, NULL, NULL, 0),
 ('P002', '2026-12-22', 1, 'En Proceso', '12345678-9', 2, NULL, NULL, NULL, 'Gato', 'Siames', 1),
 ('P003', '2026-12-28', 3, 'Listo para Entrega', '9876543-2', 1, 'Masculino', 8, 0, NULL, NULL, 1),
-('P004', '2027-01-05', 1, 'Entregado', '9876543-2', 2, NULL, NULL, NULL, 'Perro', 'Labrador', 0),
+('P004', '2027-01-05', 1, 'Entregado', '9876543-2', 2, NULL, NULL, NULL, 'Perro', 'Labrador', 0);
 
 -- --------------------------------------------------------
 
