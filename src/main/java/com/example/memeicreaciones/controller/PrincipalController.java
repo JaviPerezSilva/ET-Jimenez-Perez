@@ -7,46 +7,24 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import javafx.scene.input.MouseEvent;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Locale;
 
 public class PrincipalController {
     @FXML
-    private ComboBox<String> cmbTipoPedido;
-    @FXML
-    private DatePicker dpFechaReserva;
-    @FXML
-    private TextField txtCodigo;
-    @FXML
-    private TextField txtCantFiguras;
-    @FXML
-    private ComboBox<String> cmbEstado;
-    @FXML
-    private ComboBox<String> cmbGenero;
-    @FXML
-    private TextField txtEdad;
-    @FXML
-    private CheckBox chkConAccesorio;
-    @FXML
-    private CheckBox chkConCaja;
-    @FXML
-    private ComboBox<String> cmbTipoMascota;
-    @FXML
-    private TextField txtRazaMascota;
-    @FXML
-    private TextField txtRutCliente;
-    @FXML
-    private TextField txtNombre;
-    @FXML
-    private TextField txtTelefono;
-    @FXML
     private Label lblMensaje;
-
 
     @FXML
     private TableView<FunkoPedido> tblFunkoPedido;
@@ -76,26 +54,6 @@ public class PrincipalController {
 
     @FXML
     private void initialize() {
-        cmbTipoPedido.getItems().addAll("Funko Humano", "Funko Mascota");
-        txtEdad.setDisable(true);
-        chkConAccesorio.setDisable(true);
-        cmbTipoMascota.setDisable(true);
-        cmbGenero.setDisable(true);
-        txtRazaMascota.setDisable(true);
-        cmbTipoMascota.getItems().addAll("Gato", "Perro");
-        cmbEstado.getItems().addAll("Agendado", "En Proceso", "Listo para Entrega", "Entregado");
-        cmbEstado.setValue("Agendado");
-        cmbEstado.setDisable(true);
-        txtCodigo.setDisable(false);
-        cmbGenero.getItems().addAll("Femenino", "Masculino");
-        cmbTipoPedido.setOnAction((e) -> {
-            String tipo = (String) cmbTipoPedido.getValue();
-            cmbGenero.setDisable(!"Funko Humano".equals(tipo));
-            txtEdad.setDisable(!"Funko Humano".equals(tipo));
-            chkConAccesorio.setDisable(!"Funko Humano".equals(tipo));
-            cmbTipoMascota.setDisable(!"Funko Mascota".equals(tipo));
-            txtRazaMascota.setDisable(!"Funko Mascota".equals(tipo));
-        });
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colFechaReserva.setCellValueFactory(new PropertyValueFactory<>("fechaReserva"));
         colCantFiguras.setCellValueFactory(new PropertyValueFactory<>("cantFiguras"));
@@ -154,121 +112,44 @@ public class PrincipalController {
     }
 
     @FXML
-    private void guardarFunkoPedido() {
+    private void nuevoPedido() {
+        abrirFormulario(null);
+    }
+
+    @FXML
+    private void editarPedido() {
+        FunkoPedido seleccionado = tblFunkoPedido.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            lblMensaje.setText("Selecciona un pedido de la tabla para editarlo");
+            return;
+        }
+        abrirFormulario(seleccionado);
+    }
+
+    @FXML
+    private void onTablaClick(MouseEvent e) {
+        if (e.getClickCount() == 2) {
+            editarPedido();
+        }
+    }
+
+    private void abrirFormulario(FunkoPedido pedido) {
         try {
-            LocalDate fechaReserva = dpFechaReserva.getValue();
-            String tipoPedido  = cmbTipoPedido.getValue();
-            String codigo = txtCodigo.getText();
-            String cantTxt = txtCantFiguras.getText();
-            String estado = "Agendado";
-            if(estado == null || estado.isBlank()){
-                estado ="Agendado";
-            }
-            boolean conCaja = chkConCaja.isSelected();
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/example/memeicreaciones/pedido-form-view.fxml"));
+            loader.setControllerFactory(tipo -> new PedidoFormController(repo, pedido));
+            Parent root = loader.load();
 
-            String rut = txtRutCliente.getText();
-            String nombre = txtNombre.getText();
-            String telefono = txtTelefono.getText();
-
-            if(fechaReserva == null){
-                lblMensaje.setText("Se debe seleccionar fecha de reserva");
-                return;
-            }
-            if(tipoPedido == null || tipoPedido.isBlank()){
-                lblMensaje.setText("se debe seleccionar tipo de pedido");
-                return;
-            }
-            if (codigo.isEmpty()) {
-                lblMensaje.setText("Se debe ingresar el codigo del pedido");
-                return;
-            }
-            String codigoFor = codigo.trim();
-            if (!codigoFor.matches("^P\\d{3}$")) {
-                lblMensaje.setText("Código inválido: debe ser la letra P y 3 dígitos, ej. P005");
-                return;
-            }
-            boolean codigoRep =repo.listarTodos().stream().anyMatch(p -> p.getCodigo().equalsIgnoreCase(codigoFor));
-            if (codigoRep){
-                lblMensaje.setText("El codigo "+ codigoFor + " ya existe");
-                return;
-            }
-            if(cantTxt.isEmpty()){
-                lblMensaje.setText("Se debe ingresar la  cantidad de figuras");
-                return;
-            }
-            int cantFiguras = Integer.parseInt(cantTxt);
-            if (cantFiguras < 1 || cantFiguras > 10){
-                lblMensaje.setText("Cantidad invalida: Cantidad debe ser entre 1 y 10");
-                return;
-            }
-            if(rut.isEmpty()){
-                lblMensaje.setText("Ingresa el RUT del cliente");
-                return;
-            }
-            if(nombre.isEmpty()){
-                lblMensaje.setText("Ingresa el nombre del cliente");
-                return;
-            }
-            if(telefono.isEmpty()){
-                lblMensaje.setText("Se debe ingresar el telefono de cliente");
-                return;
-            }
-            String rutFor = rut.trim();
-            String nombreFor = nombre.trim();
-            String telefonoFor = telefono.trim();
-
-            if (!rutFor.matches("^\\d{7,8}-[\\dkK]$")) {
-                lblMensaje.setText("RUT inválido: usa el formato 12345678-9");
-                return;
-            }
-            if (!telefonoFor.matches("^\\+?[0-9\\s-]{8,15}$")){
-                lblMensaje.setText("Teléfono inválido: debe tener 9 dígitos y empezar con 9, ej. 912345678");
-                return;
-            }
-            Cliente cliente = new Cliente(rutFor,nombreFor,telefonoFor);
-            if(tipoPedido.equals("Funko Humano")) {
-                String genero = cmbGenero.getValue();
-                String edadTxt = txtEdad.getText();
-
-                if (genero == null || genero.isBlank()) {
-                    lblMensaje.setText("Se debe seleccionar el genero");
-                    return;
-                }
-                if (edadTxt.isEmpty()) {
-                    lblMensaje.setText("Se debe ingresar la edad");
-                    return;
-                }
-                int edad = Integer.parseInt(edadTxt);
-
-                if (edad < 1 || edad >120){
-                    lblMensaje.setText("Edad invalida: debe estar entre 1 y 120");
-                    return;
-                }
-                boolean conAccesorio = chkConAccesorio.isSelected();
-                FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigoFor, estado, cliente, genero, edad, conCaja, conAccesorio);
-                repo.insertar(h);
-
-            }else{
-                String tipoMascota = cmbTipoMascota.getValue();
-                String razaMascota = txtRazaMascota.getText();
-
-                if (tipoMascota == null || tipoMascota.isBlank()){
-                    lblMensaje.setText("Se debe seleccionar el tipo de mascota");
-                    return;
-                }
-                if (razaMascota.isEmpty()) {
-                    lblMensaje.setText("Se debe ingresar la raza de la mascota");
-                    return;
-                }
-                FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigoFor, estado, cliente, tipoMascota, razaMascota, conCaja);
-                repo.insertar(m);
-            }
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle(pedido == null ? "Nuevo Pedido" : "Editar Pedido");
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
 
             cargarFunkoPedidos();
-        } catch(NumberFormatException e){
-            lblMensaje.setText("La cantidad de figuras y la edad deben ser numeros");
-        }catch (PersistenciaException e) {
-            mostrarError("No fue posible guardar el pedido.", e);
+        } catch (IOException e) {
+            e.printStackTrace();
+            lblMensaje.setText("No fue posible abrir el formulario.");
         }
     }
 
@@ -294,169 +175,6 @@ public class PrincipalController {
             } catch (PersistenciaException e) {
                 mostrarError("No fue posible eliminar el pedido.", e);
             }
-        }
-    }
-    @FXML
-    private void seleccionarFunkoPedido(){
-        FunkoPedido seleccionado = tblFunkoPedido.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) return;
-        dpFechaReserva.setValue(seleccionado.getFechaReserva());
-        txtCantFiguras.setText(String.valueOf(seleccionado.getCantFiguras()));
-        txtCodigo.setText(String.valueOf(seleccionado.getCodigo()));
-        cmbEstado.setValue(seleccionado.isEstado());
-        txtRutCliente.setText(seleccionado.getCliente().getRutCliente());
-        txtNombre.setText(seleccionado.getCliente().getNombre());
-        txtTelefono.setText(seleccionado.getCliente().getTelefono());
-        if (seleccionado instanceof FunkoHumano humano) {
-            cmbTipoPedido.setValue("Funko Humano");
-            cmbGenero.setValue(humano.getGenero());
-            txtEdad.setText(String.valueOf(humano.getEdad()));
-            chkConAccesorio.setSelected(humano.isConAccesorio());
-            chkConCaja.setSelected(humano.isConCaja());
-        } else if (seleccionado instanceof FunkoMascota mascota) {
-            cmbTipoPedido.setValue("Funko Mascota");
-            cmbTipoMascota.setValue(mascota.getTipoMascota());
-            txtRazaMascota.setText(mascota.getRazaMascota());
-            chkConCaja.setSelected(mascota.isConCaja());
-        }
-        cmbEstado.setDisable(false);
-        txtCodigo.setDisable(true);
-    }
-    @FXML
-    private void limpiar(){
-        cmbTipoPedido.setValue(null);
-        dpFechaReserva.setValue(null);
-        txtCantFiguras.clear();
-        txtCodigo.setDisable(false);
-        txtCodigo.clear();
-        cmbEstado.setValue("Agendado");
-        cmbEstado.setDisable(true);
-        txtCodigo.setDisable(false);
-        chkConCaja.setSelected(false);
-        cmbGenero.setValue(null);
-        txtEdad.clear();
-        chkConAccesorio.setSelected(false);
-        cmbTipoMascota.setValue(null);
-        txtRazaMascota.clear();
-        txtRutCliente.clear();
-        txtNombre.clear();
-        txtTelefono.clear();
-    }
-    @FXML
-    private void actualizarFunkoPedido(){
-        try{
-            LocalDate fechaReserva = dpFechaReserva.getValue();
-            String tipoPedido  = cmbTipoPedido.getValue();
-            String codigo = txtCodigo.getText();
-            String cantTxt = txtCantFiguras.getText();
-            String estado = cmbEstado.getValue();
-            boolean conCaja = chkConCaja.isSelected();
-            String rut = txtRutCliente.getText();
-            String nombre = txtNombre.getText();
-            String telefono = txtTelefono.getText();
-
-            if (fechaReserva == null){
-                lblMensaje.setText("Se debe seleccionar la  fecha de reserva a actualizar");
-                return;
-            }
-            if (tipoPedido == null || tipoPedido.isBlank()){
-                lblMensaje.setText("Se debe seleccionar tipo de pedido");
-                return;
-            }
-
-            if (codigo.isBlank()){
-                lblMensaje.setText("Se debe ingresar el codigo de pedido a acutalizar");
-                return;
-            }
-            codigo = codigo.trim();
-            if (!codigo.matches("^[A-Za-z0-9_-]{3,15}$")){
-                lblMensaje.setText("Codigo Invalido");
-                return;
-            }
-            if (estado == null || estado.isBlank()) {
-                lblMensaje.setText("Se debe seleccionar el estado del pedido");
-                return;
-            }
-            if(cantTxt.isEmpty()){
-                lblMensaje.setText("Se debe ingresar la  cantidad de figuras");
-                return;
-            }
-            int cantFiguras =Integer.parseInt(cantTxt);
-            if (cantFiguras < 1 || cantFiguras > 10) {
-                lblMensaje.setText("Cantidad invalida: Cantidad debe ser entre 1 y 10");
-                return;
-            }
-            if(rut.isEmpty()){
-                lblMensaje.setText("Se debe ingresar el rut de cliente");
-                return;
-            }
-            if(nombre.isEmpty()){
-                lblMensaje.setText("Se debe ingresar el nombre de cliente");
-                return;
-            }
-            if(telefono.isEmpty()){
-                lblMensaje.setText("Se debe ingresar el telefono de cliente");
-                return;
-            }
-            String rutFor = rut.trim();
-            String nombreFor = nombre.trim();
-            String telefonoFor = telefono.trim();
-
-            if (!rutFor.matches("^\\d{7,8}-[\\dkK]$")) {
-                lblMensaje.setText("RUT inválido: usa el formato 12345678-9");
-                return;
-            }
-            if (!telefonoFor.matches("^\\+?[0-9\\s-]{8,15}$")){
-                lblMensaje.setText("Teléfono inválido: debe tener 9 dígitos y empezar con 9, ej. 912345678");
-                return;
-            }
-
-            Cliente cliente = new Cliente(rutFor,nombreFor,telefonoFor);
-
-            if("Funko Humano".equals(tipoPedido)) {
-                String genero = cmbGenero.getValue();
-                String edadTxt = txtEdad.getText();
-
-                if (genero == null || genero.isBlank()) {
-                    lblMensaje.setText("Se debe seleccionar el genero");
-                    return;
-                }
-                if (edadTxt.isEmpty()) {
-                    lblMensaje.setText("Se debe ingresar la edad");
-                    return;
-                }
-                int edad = Integer.parseInt(edadTxt);
-
-                if (edad < 1 || edad >120){
-                    lblMensaje.setText("Edad invalida: debe estar entre 1 y 120");
-                    return;
-                }
-                boolean conAccesorio = chkConAccesorio.isSelected();
-                FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
-                repo.actualizar(h);
-
-            }else{
-                String tipoMascota = cmbTipoMascota.getValue();
-                String razaMascota = txtRazaMascota.getText();
-
-                if (tipoMascota == null || tipoMascota.isBlank()){
-                    lblMensaje.setText("Se debe seleccionar el tipo de mascota");
-                    return;
-                }
-                if (razaMascota.isEmpty()) {
-                    lblMensaje.setText("Se debe ingresar la raza de la mascota");
-                    return;
-                }
-                FunkoMascota m = new FunkoMascota(fechaReserva, cantFiguras, codigo, estado, cliente, tipoMascota, razaMascota, conCaja);
-                repo.actualizar(m);
-            }
-        limpiar();
-        cargarFunkoPedidos();
-        lblMensaje.setText("Pedido actualizado correctamente");
-        } catch (PersistenciaException e) {
-            mostrarError("No fue posible actualizar el pedido.", e);
-        } catch (NumberFormatException ex) {
-            lblMensaje.setText("Cantidad de figuras y edad deben ser números.");
         }
     }
 
