@@ -408,7 +408,7 @@ public class PrincipalController {
                 String razaMascota = txtRazaMascota.getText();
 
                 if (tipoMascota == null || tipoMascota.isBlank()){
-                    lblMensaje.setText("Se debe selecionar el tipo de mascota");
+                    lblMensaje.setText("Se debe seleccionar el tipo de mascota");
                     return;
                 }
                 if (razaMascota.isEmpty()) {
