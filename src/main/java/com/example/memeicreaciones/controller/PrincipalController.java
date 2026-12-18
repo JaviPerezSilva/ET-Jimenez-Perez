@@ -370,6 +370,15 @@ public class PrincipalController {
             String nombreFor = nombre.trim();
             String telefonoFor = telefono.trim();
 
+            if (!rutFor.matches("^\\d{7,8}-[\\dkK]$")) {
+                lblMensaje.setText("Formato del rut invalido: Debe tener formato 12345678-9");
+                return;
+            }
+            if (!telefonoFor.matches("^\\+?[0-9\\s-]{8,15}$")){
+                lblMensaje.setText("Telefono Invalido");
+                return;
+            }
+
             Cliente cliente = new Cliente(rutFor,nombreFor,telefonoFor);
 
             if("Funko Humano".equals(tipoPedido)) {
