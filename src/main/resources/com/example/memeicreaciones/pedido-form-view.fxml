@@ -177,37 +177,6 @@
                   <Label fx:id="lblMensaje" alignment="TOP_LEFT" maxWidth="Infinity" minHeight="60.0" style="-fx-background-color: white; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-padding: 5 8 5 8; -fx-font-size: 9px;" text="Mensaje:" wrapText="true" />
                </children>
             </VBox>
-            <VBox prefWidth="330.0" spacing="8.0">
-               <children>
-                  <VBox style="-fx-border-color: #4B3F72; -fx-border-width: 2;">
-                     <children>
-                        <Label maxWidth="Infinity" style="-fx-background-color: #BFE0FF; -fx-border-color: #4B3F72; -fx-border-width: 0 0 2 0; -fx-padding: 4 8 4 8;" text="Cliente" />
-                        <VBox spacing="4.0" style="-fx-background-color: #E6F3FF;">
-                           <padding>
-                              <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
-                           </padding>
-                           <children>
-                              <Label text="Rut" />
-                              <TextField fx:id="txtRutCliente1" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" />
-                              <Label text="Nombre">
-                                 <VBox.margin>
-                                    <Insets top="6.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <TextField fx:id="txtNombre1" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" />
-                              <Label text="Teléfono">
-                                 <VBox.margin>
-                                    <Insets top="6.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <TextField fx:id="txtTelefono1" style="-fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-padding: 3 6 3 6; -fx-text-fill: #4B3F72; -fx-prompt-text-fill: #A99BCB;" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </VBox>
-                  <Label fx:id="lblMensaje1" alignment="TOP_LEFT" maxWidth="Infinity" minHeight="60.0" style="-fx-background-color: white; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-padding: 5 8 5 8; -fx-font-size: 9px;" text="Mensaje:" wrapText="true" />
-               </children>
-            </VBox>
          </children>
       </HBox>
    </center>
