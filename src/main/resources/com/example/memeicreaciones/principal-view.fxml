@@ -57,7 +57,6 @@
                   <Button onAction="#nuevoPedido" style="-fx-background-color: #BFEBD7; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Nuevo" />
                   <Button onAction="#editarPedido" style="-fx-background-color: #FFF1A8; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Editar" />
                   <Button onAction="#eliminarFunkoPedido" style="-fx-background-color: #FFCFDC; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Eliminar" />
-                  <Button onAction="#actualizarFunkoPedido" style="-fx-background-color: # #BFE0FFFFCFDC; -fx-background-insets: 0; -fx-background-radius: 0; -fx-border-color: #4B3F72; -fx-border-width: 2; -fx-border-radius: 0; -fx-text-fill: #4B3F72; -fx-padding: 5 12 5 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);" text="Actualizar" />
                </children>
             </HBox>
 
