@@ -76,6 +76,9 @@ public class PrincipalController {
         txtRazaMascota.setDisable(true);
         cmbTipoMascota.getItems().addAll("Gato", "Perro");
         cmbEstado.getItems().addAll("Agendado", "En Proceso", "Listo para Entrega", "Entregado");
+        cmbEstado.setValue("Agendado");
+        cmbEstado.setDisable(true);
+        txtCodigo.setDisable(false);
         cmbGenero.getItems().addAll("Femenino", "Masculino");
         cmbTipoPedido.setOnAction((e) -> {
             String tipo = (String) cmbTipoPedido.getValue();
@@ -124,7 +127,7 @@ public class PrincipalController {
             String tipoPedido  = cmbTipoPedido.getValue();
             String codigo = txtCodigo.getText();
             String cantTxt = txtCantFiguras.getText();
-            String estado = (String) cmbEstado.getValue();
+            String estado = "Agendado";
             if(estado == null || estado.isBlank()){
                 estado ="Agendado";
             }
@@ -146,8 +149,22 @@ public class PrincipalController {
                 lblMensaje.setText("Se debe ingresar el codigo del pedido");
                 return;
             }
+            String codigoFor = codigo.trim();
+            if (!codigoFor.matches("^[A-Za-z0-9_-]{3,15}$")){
+                lblMensaje.setText("Codigo Invalido");
+            }
+            boolean codigoRep =repo.listarTodos().stream().anyMatch(p -> p.getCodigo().equalsIgnoreCase(codigoFor));
+            if (codigoRep){
+                lblMensaje.setText("El codigo "+ codigoFor + "ya existe");
+                return;
+            }
             if(cantTxt.isEmpty()){
                 lblMensaje.setText("Se debe ingresar la  cantidad de figuras");
+                return;
+            }
+            int cantFiguras = Integer.parseInt(cantTxt);
+            if (cantFiguras < 1 || cantFiguras > 10){
+                lblMensaje.setText("Cantidad invalida: Cantidad debe ser entre 1 y 10");
                 return;
             }
             if(rut.isEmpty()){
@@ -162,8 +179,19 @@ public class PrincipalController {
                 lblMensaje.setText("Se debe ingresar el telefono de cliente");
                 return;
             }
-            int cantFiguras =Integer.parseInt(cantTxt);
-            Cliente cliente = new Cliente(rut,nombre,telefono);
+            String rutFor = rut.trim();
+            String nombreFor = nombre.trim();
+            String telefonoFor = telefono.trim();
+
+            if (!rutFor.matches("^\\d{7,8}-[\\dkK]$")) {
+                lblMensaje.setText("Formato del rut invalido: Debe tener formato 12345678-9)");
+                return;
+            }
+            if (!telefonoFor.matches("^\\+?[0-9\\s-]{8,15}$")){
+                lblMensaje.setText("Telefono Invalido");
+                return;
+            }
+            Cliente cliente = new Cliente(rutFor,nombreFor,telefonoFor);
             if(tipoPedido.equals("Funko Humano")) {
                 String genero = cmbGenero.getValue();
                 String edadTxt = txtEdad.getText();
@@ -177,6 +205,11 @@ public class PrincipalController {
                     return;
                 }
                 int edad = Integer.parseInt(edadTxt);
+
+                if (edad < 1 || edad >120){
+                    lblMensaje.setText("Edad entre");
+                    return;
+                }
                 boolean conAccesorio = chkConAccesorio.isSelected();
                 FunkoHumano h = new FunkoHumano(fechaReserva, cantFiguras, codigo, estado, cliente, genero, edad, conCaja, conAccesorio);
                 repo.insertar(h);
@@ -252,6 +285,7 @@ public class PrincipalController {
             txtRazaMascota.setText(mascota.getRazaMascota());
             chkConCaja.setSelected(mascota.isConCaja());
         }
+        cmbEstado.setDisable(false);
         txtCodigo.setDisable(true);
     }
     @FXML
@@ -261,7 +295,9 @@ public class PrincipalController {
         txtCantFiguras.clear();
         txtCodigo.setDisable(false);
         txtCodigo.clear();
-        cmbEstado.setValue(null);
+        cmbEstado.setValue("Agendado");
+        cmbEstado.setDisable(true);
+        txtCodigo.setDisable(false);
         chkConCaja.setSelected(false);
         cmbGenero.setValue(null);
         txtEdad.clear();
