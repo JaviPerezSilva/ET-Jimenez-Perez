@@ -9,6 +9,8 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 
 import java.time.LocalDate;
 import java.util.Locale;
@@ -69,6 +71,7 @@ public class PrincipalController {
     public PrincipalController(FunkoPedidoRepository repo) {
         this.repo = repo;
     }
+    private FilteredList<FunkoPedido> pedidosFiltrados;
     private final ObservableList<FunkoPedido> listaFunkoPedidos = FXCollections.observableArrayList();
 
     @FXML
@@ -110,7 +113,15 @@ public class PrincipalController {
             }
             return new SimpleStringProperty(tipoPedido);
         });
-        tblFunkoPedido.setItems(getFunkoPedido());
+        pedidosFiltrados = new FilteredList<>(listaFunkoPedidos, pedido ->true);
+
+        SortedList<FunkoPedido> pedidosOrd = new SortedList<>(pedidosFiltrados);
+        pedidosOrd.comparatorProperty().bind(tblFunkoPedido.comparatorProperty());
+        tblFunkoPedido.setItems(pedidosOrd);
+
+        if (txtBuscar !=null){
+            txtBuscar.textProperty().addListener((obs,oldVal,newVal)-> filtroBusqueda());
+        }
         cargarFunkoPedidos();
     }
 
@@ -125,6 +136,21 @@ public class PrincipalController {
         } catch (PersistenciaException e) {
             mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
         }
+    }
+    private void filtroBusqueda(){
+        String filtro = (txtBuscar == null || txtBuscar.getText() == null)
+                ? ""
+                : txtBuscar.getText().trim().toLowerCase();
+        pedidosFiltrados.setPredicate(pedido -> {
+            if (pedido == null  ){
+                return false;
+            }
+            if (filtro.isEmpty()){
+                return true;
+            }
+            String codigo = pedido.getCodigo() == null ? "" : pedido.getCodigo().toLowerCase();
+            return codigo.contains(filtro);
+        });
     }
 
     @FXML
