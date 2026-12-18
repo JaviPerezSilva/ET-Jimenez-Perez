@@ -1,0 +1,154 @@
+/* ===== Memei Creaciones - hoja de estilos de la aplicación ===== */
+
+/* Base de todas las vistas */
+.root {
+    -fx-background-color: #FFF6EC;
+    -fx-font-family: 'Press Start 2P', Consolas, 'Courier New', monospace;
+    -fx-font-size: 10px;
+    -fx-text-background-color: #4B3F72;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ===== Barras superior e inferior ===== */
+.barra-superior {
+    -fx-background-color: #FFCFDC;
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 8 14 8 14;
+}
+.barra-inferior {
+    -fx-background-color: #F1EBFC;
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 3 0 0 0;
+}
+.titulo {
+    -fx-font-size: 14px;
+}
+
+/* Cuadritos de colores del encabezado */
+.cuadro-verde, .cuadro-azul, .cuadro-amarillo, .cuadro-lila {
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 2;
+}
+.cuadro-verde    { -fx-background-color: #BFEBD7; }
+.cuadro-azul     { -fx-background-color: #BFE0FF; }
+.cuadro-amarillo { -fx-background-color: #FFF1A8; }
+.cuadro-lila     { -fx-background-color: #C9B6EE; }
+
+/* ===== Paneles del formulario ===== */
+.panel {
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 2;
+}
+.panel-titulo-lila, .panel-titulo-verde, .panel-titulo-rosa, .panel-titulo-azul {
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 4 8 4 8;
+}
+.panel-titulo-lila  { -fx-background-color: #C9B6EE; }
+.panel-titulo-verde { -fx-background-color: #BFEBD7; }
+.panel-titulo-rosa  { -fx-background-color: #FFCFDC; }
+.panel-titulo-azul  { -fx-background-color: #BFE0FF; }
+
+.panel-cuerpo-lila  { -fx-background-color: #F1EBFC; }
+.panel-cuerpo-verde { -fx-background-color: #E6F8EF; }
+.panel-cuerpo-rosa  { -fx-background-color: #FFEBF1; }
+.panel-cuerpo-azul  { -fx-background-color: #E6F3FF; }
+
+/* ===== Controles ===== */
+.text-field {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+    -fx-padding: 3 6 3 6;
+    -fx-text-fill: #4B3F72;
+    -fx-prompt-text-fill: #A99BCB;
+}
+.text-field:disabled {
+    -fx-opacity: 0.55;
+}
+
+.combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+    -fx-body-color: #BFE0FF;
+    -fx-box-border: #4B3F72;
+    -fx-inner-border: #4B3F72;
+    -fx-mark-color: #4B3F72;
+    -fx-control-inner-background: white;
+}
+/* el campo de texto interno no lleva borde propio (evita el doble borde) */
+.combo-box .text-field, .date-picker .text-field {
+    -fx-border-width: 0;
+    -fx-background-color: transparent;
+}
+
+.check-box {
+    -fx-mark-color: #4B3F72;
+    -fx-box-border: #4B3F72;
+    -fx-outer-border: #4B3F72;
+    -fx-inner-border: #4B3F72;
+    -fx-body-color: white;
+}
+
+/* ===== Botones ===== */
+.button {
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+    -fx-text-fill: #4B3F72;
+    -fx-padding: 5 12 5 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 3, 3);
+}
+.button:hover   { -fx-opacity: 0.85; }
+.button:pressed { -fx-translate-x: 2; -fx-translate-y: 2; -fx-effect: null; }
+
+.btn-verde    { -fx-background-color: #BFEBD7; }
+.btn-amarillo { -fx-background-color: #FFF1A8; }
+.btn-rosa     { -fx-background-color: #FFCFDC; }
+
+/* ===== Tabla ===== */
+.table-view {
+    -fx-base: #FFDDBB;
+    -fx-control-inner-background: white;
+    -fx-control-inner-background-alt: #FFF6EC;
+    -fx-selection-bar: #FFCFDC;
+    -fx-selection-bar-text: #4B3F72;
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 2;
+    -fx-table-cell-border-color: transparent;
+    -fx-font-size: 9px;
+    -fx-effect: dropshadow(gaussian, #4B3F72, 0, 0, 4, 4);
+}
+
+/* ===== Mensajes ===== */
+.mensaje {
+    -fx-background-color: white;
+    -fx-border-color: #4B3F72;
+    -fx-border-width: 2;
+    -fx-padding: 5 8 5 8;
+    -fx-font-size: 9px;
+    -fx-alignment: top-left;
+}
+.mensaje.label-error {
+    -fx-text-fill: #B3261E;
+    -fx-border-color: #B3261E;
+}
+.mensaje.label-success {
+    -fx-text-fill: #1B6E3C;
+    -fx-border-color: #1B6E3C;
+}
