@@ -60,6 +60,10 @@ public class PrincipalController {
     private TableColumn<FunkoPedido, String> colEstado;
     @FXML
     private TableColumn<FunkoPedido, Integer> colPrecioFinal;
+    @FXML
+    private TextField txtBuscar;
+    @FXML
+    private TableColumn<FunkoPedido, String> colCliente;
 
     private final FunkoPedidoRepository repo;
     public PrincipalController(FunkoPedidoRepository repo) {
@@ -94,6 +98,8 @@ public class PrincipalController {
         colCantFiguras.setCellValueFactory(new PropertyValueFactory<>("cantFiguras"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colPrecioFinal.setCellValueFactory(new PropertyValueFactory<>("PrecioFinal"));
+        colCliente.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().getCliente().getNombre()));
         colTipoPedido.setCellValueFactory(cellData -> {
             FunkoPedido prod = cellData.getValue();
             String tipoPedido = "";
